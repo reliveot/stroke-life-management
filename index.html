@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生活管理與家庭系統｜中風後的生活安排、行為建立與家庭支持</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --soft: #F3EFE7;
+    --ink: #1F2825;
+    --muted: #525F5A;
+    --light: #6E7B76;
+    --line: #DFD9CC;
+    --line-strong: #C5BDB0;
+    --teal: #2B5D5A;
+    --teal-hover: #214947;
+    --teal-soft: #EDF4F3;
+    --teal-line: #BBD2D0;
+    --slate: #355970;
+    --slate-soft: #ECF2F6;
+    --slate-line: #BDD0DE;
+    --caution: #B05A34;
+    --caution-soft: #FAF1EC;
+    --caution-line: #E4C3B2;
+    --radius: 10px;
+    --shadow: 0 1px 4px rgba(31, 40, 37, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 16px; line-height: 1.7; overflow-x: hidden;
+  }
+  a { color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--teal); }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+  /* 導覽列 */
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 0.7rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .site-brand { background: none; border: none; padding: 0.2rem 0; cursor: pointer; font-size: 1.06rem; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; flex-shrink: 0; }
+  .site-brand:hover { color: var(--teal); }
+  .desktop-nav { display: none; align-items: center; gap: 0.3rem; }
+  .nav-item { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 0.42rem 0.7rem; cursor: pointer; font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+  .nav-item:hover { background: var(--soft); color: var(--ink); }
+  .nav-item[aria-current="page"] { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-line); font-weight: 700; }
+  .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+  .summary-btn { background: var(--soft); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.4rem 0.78rem; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .summary-btn:hover { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal); }
+  .summary-btn[aria-current="page"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.4rem 0.72rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+  .mobile-drawer { display: none; background: var(--surface); border-bottom: 1px solid var(--line-strong); padding: 0.75rem 1.1rem 1rem; }
+  .mobile-drawer.open { display: block; }
+  .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .drawer-grid .nav-item { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 0.58rem 0.72rem; }
+  .drawer-grid .nav-item[aria-current="page"] { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+  @media (min-width: 860px) {
+    .desktop-nav { display: flex; }
+    .menu-btn, .mobile-drawer { display: none !important; }
+  }
+
+  /* 版面與文字 */
+  .container { max-width: 1060px; margin: 0 auto; padding: 1.65rem 1.1rem 4.25rem; }
+  .reading-col { max-width: 820px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+  h1 { font-size: 1.72rem; line-height: 1.32; margin: 0 0 0.55rem; font-weight: 700; }
+  h2 { font-size: 1.26rem; line-height: 1.38; margin: 2rem 0 0.75rem; font-weight: 700; }
+  h3 { font-size: 1.05rem; line-height: 1.45; margin: 1.2rem 0 0.4rem; font-weight: 700; }
+  p { margin: 0 0 0.85rem; }
+  .lead { font-size: 1.02rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .muted { color: var(--muted); font-size: 0.93rem; }
+  .small-note { font-size: 0.86rem; color: var(--light); }
+
+  /* 麵包屑與返回 */
+  .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1.2rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.87rem; color: var(--muted); }
+  .crumb-btn { background: none; border: none; padding: 0.1rem 0.15rem; color: var(--slate); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 0.87rem; }
+  .crumb-btn:hover { color: var(--teal); }
+  .crumb-cur { color: var(--ink); font-weight: 600; }
+  .back-btn { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.36rem 0.78rem; font-size: 0.88rem; font-weight: 600; color: var(--teal); cursor: pointer; }
+  .back-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+
+  /* 按鈕與整列連結（不依賴 hover） */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.55rem 1.02rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 0.94rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.08s; }
+  .btn:hover { background: var(--soft); border-color: var(--teal); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-hover); border-color: var(--teal-hover); color: #fff; }
+  .btn-soft { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal); }
+  .btn-soft:hover { background: #DCECEB; border-color: var(--teal); }
+  .btn-sm { padding: 0.36rem 0.74rem; font-size: 0.87rem; }
+
+  .action-list { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.8rem 0 1.2rem; }
+  .action-row { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.92rem 1.08rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; box-shadow: var(--shadow); transition: background 0.15s, border-color 0.15s, transform 0.08s; }
+  .action-row:hover { background: var(--teal-soft); border-color: var(--teal); }
+  .action-row:active { transform: translateY(1px); }
+  .row-title { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 0.16rem; }
+  .action-row:hover .row-title { color: var(--teal); }
+  .row-desc { display: block; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .row-arrow { color: var(--teal); font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+
+  .theory-btn { display: inline-flex; align-items: center; gap: 0.28rem; background: var(--slate-soft); border: 1px solid var(--slate-line); border-radius: 6px; padding: 0.2rem 0.58rem; font-size: 0.86rem; font-weight: 600; color: var(--slate); cursor: pointer; margin: 0.18rem 0.32rem 0.18rem 0; }
+  .theory-btn:hover { background: #DCE9F1; border-color: var(--slate); color: var(--ink); }
+
+  /* 首頁區塊 */
+  .hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem 1.55rem; margin-bottom: 1.85rem; box-shadow: var(--shadow); }
+  .hero-kicker { font-size: 0.88rem; font-weight: 700; color: var(--teal); margin: 0 0 0.35rem; }
+  .hero-audience { display: inline-block; margin-top: 0.3rem; font-size: 0.86rem; color: var(--muted); background: var(--soft); padding: 0.24rem 0.68rem; border-radius: 6px; border: 1px solid var(--line); }
+
+  .start-featured { background: var(--teal-soft); border: 1.5px solid var(--teal); border-radius: var(--radius); padding: 1.35rem 1.45rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.95rem; }
+  .start-featured h3 { margin: 0 0 0.25rem; font-size: 1.18rem; color: var(--teal); }
+  .start-pair { display: grid; grid-template-columns: 1fr; gap: 0.95rem; }
+  @media (min-width: 720px) { .start-pair { grid-template-columns: 1fr 1fr; } }
+  .start-box { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 1.18rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem; box-shadow: var(--shadow); }
+  .start-box h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+
+  .demo-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.35rem 1.45rem; margin-top: 2rem; }
+  .learn-section { margin-top: 2.25rem; padding-top: 1.65rem; border-top: 1px solid var(--line); }
+  .group-grid { display: grid; grid-template-columns: 1fr; gap: 0.95rem; margin: 1rem 0 1.2rem; }
+  @media (min-width: 760px) { .group-grid { grid-template-columns: 1fr 1fr; } }
+  .group-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.95rem 1.05rem; }
+  .group-title { font-size: 0.92rem; font-weight: 700; color: var(--teal); margin: 0 0 0.6rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+  .compact-list { display: flex; flex-direction: column; gap: 0.45rem; }
+  .compact-row { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.72rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .compact-row:hover { background: var(--teal-soft); border-color: var(--teal); }
+  .compact-row strong { font-size: 0.93rem; display: block; color: var(--ink); }
+  .compact-row:hover strong { color: var(--teal); }
+  .compact-row span.sub { font-size: 0.82rem; color: var(--muted); display: block; line-height: 1.4; }
+
+  /* 表格、引用與提醒 */
+  .data-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 0.94rem; }
+  .data-table th { text-align: left; background: var(--soft); padding: 0.62rem 0.82rem; border-bottom: 1px solid var(--line-strong); font-size: 0.88rem; font-weight: 700; }
+  .data-table td { padding: 0.68rem 0.82rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  @media (max-width: 640px) {
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+    .data-table thead { display: none; }
+    .data-table tr { padding: 0.72rem 0.82rem; border-bottom: 1px solid var(--line); }
+    .data-table td { border: none; padding: 0.16rem 0; }
+    .data-table td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; color: var(--teal); }
+  }
+  .soft-box { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.95rem 1.1rem; margin: 0.8rem 0 1.2rem; }
+  .quote-box { background: var(--teal-soft); border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; padding: 0.72rem 0.95rem; margin: 0.6rem 0 0.95rem; }
+  .caution-box { background: var(--caution-soft); border: 1px solid var(--caution-line); border-left: 4px solid var(--caution); border-radius: 8px; padding: 0.85rem 1rem; margin: 0.85rem 0 1.2rem; font-size: 0.94rem; }
+  .caution-box strong { color: var(--caution); }
+  .clean-list { margin: 0.4rem 0 1.1rem; padding-left: 1.28rem; }
+  .clean-list li { margin-bottom: 0.45rem; }
+
+  /* 手風琴（原地展開 ＋ / －） */
+  .accordion { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); margin-bottom: 0.78rem; overflow: hidden; }
+  .accordion > summary { list-style: none; cursor: pointer; padding: 0.92rem 1.05rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; }
+  .accordion > summary::-webkit-details-marker { display: none; }
+  .accordion > summary:hover { background: var(--soft); }
+  .accordion[open] > summary { background: var(--teal-soft); border-bottom: 1px solid var(--teal-line); }
+  .acc-title { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 0.18rem; }
+  .acc-desc { display: block; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .acc-hint { display: block; font-size: 0.85rem; font-weight: 700; color: var(--teal); margin-bottom: 0.18rem; }
+  .acc-toggle { flex-shrink: 0; font-size: 0.84rem; font-weight: 700; color: var(--teal); background: var(--surface); border: 1px solid var(--teal-line); border-radius: 6px; padding: 0.2rem 0.55rem; white-space: nowrap; }
+  .accordion:not([open]) .acc-toggle::before { content: "＋ 展開"; }
+  .accordion[open] .acc-toggle::before { content: "－ 收合"; }
+  .acc-body { padding: 1.05rem 1.15rem 1.15rem; font-size: 0.95rem; }
+  .field-block { margin-bottom: 0.9rem; }
+  .field-label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--teal); margin-bottom: 0.2rem; }
+  .sub-expand { margin-top: 0.95rem; padding-top: 0.75rem; border-top: 1px dashed var(--line-strong); }
+  .sub-expand > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.9rem; font-weight: 700; color: var(--slate); background: var(--slate-soft); border: 1px solid var(--slate-line); border-radius: 6px; padding: 0.3rem 0.7rem; }
+  .sub-expand > summary::-webkit-details-marker { display: none; }
+  .sub-expand:not([open]) > summary::before { content: "＋"; }
+  .sub-expand[open] > summary::before { content: "－"; }
+  .sub-body { margin-top: 0.75rem; padding-left: 0.85rem; border-left: 3px solid var(--slate-line); font-size: 0.92rem; }
+
+  /* 專業主題側邊目錄與頁內目錄 */
+  .topic-layout { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+  .topic-sidebar { display: none; }
+  .mobile-topic-switch { display: block; margin-bottom: 1rem; }
+  @media (min-width: 860px) {
+    .topic-layout { grid-template-columns: 240px 1fr; align-items: start; gap: 1.9rem; }
+    .topic-sidebar { display: block; position: sticky; top: 74px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.85rem; }
+    .mobile-topic-switch { display: none; }
+  }
+  .side-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 0.48rem 0.62rem; font-size: 0.9rem; color: var(--muted); cursor: pointer; margin-bottom: 0.22rem; display: block; }
+  .side-btn:hover { background: var(--soft); color: var(--ink); }
+  .side-btn.active { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal); font-weight: 700; }
+  .toc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.85rem 0 1.4rem; font-size: 0.87rem; }
+  .toc-btn { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0.22rem 0.58rem; font-size: 0.85rem; font-weight: 600; color: var(--slate); cursor: pointer; }
+  .toc-btn:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+
+  /* 表單與快選 */
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  @media (min-width: 720px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 0.28rem; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 0.9rem; font-weight: 700; }
+  .field input, .field select, .field textarea { padding: 0.54rem 0.72rem; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); width: 100%; }
+  .field textarea { min-height: 74px; resize: vertical; }
+  .preset-wrap { display: flex; flex-wrap: wrap; gap: 0.42rem; margin: 0.5rem 0 1.15rem; }
+  .preset-chip { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 7px; padding: 0.3rem 0.65rem; font-size: 0.85rem; font-weight: 600; color: var(--slate); cursor: pointer; }
+  .preset-chip:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+
+  .next-box { margin-top: 2.15rem; padding-top: 1.35rem; border-top: 2px solid var(--line); }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 0.48rem; margin: 0.85rem 0 1.2rem; }
+  .tab-btn { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.4rem 0.82rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .entry-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; margin-bottom: 0.95rem; }
+  .entry-label { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--teal-line); border-radius: 5px; padding: 0.1rem 0.48rem; margin-bottom: 0.38rem; }
+  .entry-label.caution { color: var(--caution); background: var(--caution-soft); border-color: var(--caution-line); }
+
+  /* 彈窗與提示 */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(31, 40, 37, 0.48); z-index: 90; padding: 1rem; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal-dialog { background: var(--surface); border-radius: var(--radius); max-width: 580px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 1.35rem 1.45rem; box-shadow: 0 12px 32px rgba(0,0,0,0.18); }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; }
+  .toast { position: fixed; bottom: 1.2rem; right: 1.2rem; background: var(--ink); color: #fff; padding: 0.62rem 0.98rem; border-radius: 8px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 100; }
+  .toast.show { opacity: 1; }
+
+  .print-only { display: none; }
+  @media print {
+    .site-header, .mobile-drawer, .no-print, .top-bar, .topic-sidebar, .mobile-topic-switch, .toc-bar, .btn, .preset-wrap, .tab-bar, .toast, .modal-backdrop { display: none !important; }
+    body { background: #fff !important; color: #000 !important; font-size: 11.5pt; }
+    .container { max-width: 100%; padding: 0; }
+    .view { display: none !important; }
+    .view.active { display: block !important; }
+    .print-only { display: block !important; border-bottom: 2px solid #222; padding-bottom: 0.45rem; margin-bottom: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="header-inner">
+    <button type="button" class="site-brand" data-route="home">生活管理與家庭系統</button>
+    <nav class="desktop-nav" aria-label="全站導覽">
+      <button type="button" class="nav-item" data-nav="home" data-route="home">首頁</button>
+      <button type="button" class="nav-item" data-nav="scenarios" data-route="scenarios">臨床情境</button>
+      <button type="button" class="nav-item" data-nav="reasoning" data-route="reasoning">介入判斷</button>
+      <button type="button" class="nav-item" data-nav="methods" data-route="methods">介入方法</button>
+      <button type="button" class="nav-item" data-nav="topics" data-route="topics">專業主題</button>
+      <button type="button" class="nav-item" data-nav="references" data-route="references">案例與文獻</button>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="summary-btn" data-nav="summary" data-route="summary">討論摘要</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileDrawer">選單 ☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="手機版選單">
+    <div class="drawer-grid">
+      <button type="button" class="nav-item" data-nav="home" data-route="home">首頁</button>
+      <button type="button" class="nav-item" data-nav="scenarios" data-route="scenarios">臨床情境</button>
+      <button type="button" class="nav-item" data-nav="reasoning" data-route="reasoning">介入判斷</button>
+      <button type="button" class="nav-item" data-nav="methods" data-route="methods">介入方法</button>
+      <button type="button" class="nav-item" data-nav="topics" data-route="topics">專業主題</button>
+      <button type="button" class="nav-item" data-nav="references" data-route="references">案例與文獻</button>
+      <button type="button" class="nav-item" data-nav="summary" data-route="summary" style="grid-column:1 / -1;">討論摘要</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. 首頁 -->
+  <section id="view-home" class="view active" aria-labelledby="homeH1">
+    <div class="hero">
+      <p class="hero-kicker">生活管理與家庭系統｜中風後的生活安排、行為建立與家庭支持</p>
+      <h1 id="homeH1">面對這個個案與家庭，我還可以怎麼介入？</h1>
+      <p class="lead" style="margin-bottom:0.45rem;">從個案的生活型態、參與意願、行為習慣與家庭互動，找出容易忽略的問題，判斷介入優先順序，探索更多可行的職能治療方法。</p>
+      <span class="hero-audience">提供成人神經復健職能治療師使用</span>
+    </div>
+
+    <section aria-labelledby="startH2">
+      <h2 id="startH2" style="margin-top:0;">今天想從哪裡開始？</h2>
+      <div class="start-featured">
+        <div style="flex:1 1 280px;">
+          <h3>我遇到一個臨床困擾</h3>
+          <p style="margin:0;">從常見臨床情境找出可能忽略的原因，以及可以進一步確認的問題。</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-route="scenarios">從情境開始 →</button>
+      </div>
+      <div class="start-pair">
+        <div class="start-box">
+          <div>
+            <h3>我想判斷介入方向</h3>
+            <p class="muted" style="margin:0;">綜合個案能力、參與意願、家庭支持與生活條件，整理目前適合的介入方向。</p>
+          </div>
+          <div><button type="button" class="btn btn-soft" data-route="reasoning">開始介入判斷 →</button></div>
+        </div>
+        <div class="start-box">
+          <div>
+            <h3>我想找更多介入方法</h3>
+            <p class="muted" style="margin:0;">瀏覽不同介入策略，了解適用情境、實際做法與理論依據。</p>
+          </div>
+          <div><button type="button" class="btn btn-soft" data-route="methods">瀏覽介入方法 →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-panel" aria-labelledby="demoH2">
+      <h2 id="demoH2" style="margin-top:0;">同樣是「回家沒有練習」，可能需要完全不同的介入</h2>
+      <p class="muted">在決定加強衛教或請家屬督促之前，進一步觀察往往會指向不同的介入方向：</p>
+      <table class="data-table">
+        <thead><tr><th>進一步觀察</th><th>可以考慮的介入</th></tr></thead>
+        <tbody>
+          <tr><td data-label="進一步觀察"><strong>想做，但經常忘記</strong></td><td data-label="可以考慮的介入">建立環境提示與生活線索</td></tr>
+          <tr><td data-label="進一步觀察"><strong>知道要做，卻無法開始</strong></td><td data-label="可以考慮的介入">降低啟動門檻、提供適當引導</td></tr>
+          <tr><td data-label="進一步觀察"><strong>每次練習都感到挫折</strong></td><td data-label="可以考慮的介入">調整難度、建立成功經驗</td></tr>
+          <tr><td data-label="進一步觀察"><strong>覺得練習與生活沒有關係</strong></td><td data-label="可以考慮的介入">重新探索個人目標</td></tr>
+          <tr><td data-label="進一步觀察"><strong>家屬習慣全部代勞</strong></td><td data-label="可以考慮的介入">調整家庭分工與協助方式</td></tr>
+          <tr><td data-label="進一步觀察"><strong>照顧者已經沒有餘裕</strong></td><td data-label="可以考慮的介入">簡化安排、降低照顧負荷</td></tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn btn-soft" data-route="scenario/clinic_vs_home">查看這個情境的完整臨床推理 →</button>
+    </section>
+
+    <section class="learn-section" aria-labelledby="learnH2">
+      <h2 id="learnH2" style="margin-top:0;">想更完整地了解生活管理與家庭介入？</h2>
+      <p class="muted">依臨床面向系統性閱讀觀察對照、介入方法、動態推理案例與理論研究。</p>
+      <div class="group-grid" id="homeTopicGroups"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <button type="button" class="btn" data-route="topics">瀏覽全部專業主題 →</button>
+        <button type="button" class="btn" data-route="references/cases">閱讀臨床案例 →</button>
+        <button type="button" class="btn" data-route="references/theories">查看理論與研究 →</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- 2. 臨床情境列表 -->
+  <section id="view-scenarios" class="view" aria-labelledby="scListH1">
+    <div class="reading-col">
+      <div class="top-bar no-print">
+        <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><span class="crumb-cur">臨床情境</span></nav>
+        <button type="button" class="back-btn" data-route="home">← 返回首頁</button>
+      </div>
+      <h1 id="scListH1">臨床情境</h1>
+      <p class="lead">選擇最接近眼前個案與家庭的困擾，依序查看可能忽略的原因、現場確認方式、適用介入方法與後續調整條件。</p>
+      <div class="action-list" id="scenariosDir"></div>
+    </div>
+  </section>
+
+  <!-- 3. 臨床情境內頁 -->
+  <section id="view-scenario-detail" class="view" aria-live="polite">
+    <div class="reading-col" id="scenarioDetailMount"></div>
+  </section>
+
+  <!-- 4. 介入判斷 -->
+  <section id="view-reasoning" class="view" aria-labelledby="rsnH1">
+    <div class="reading-col">
+      <div class="top-bar no-print">
+        <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><span class="crumb-cur">介入判斷</span></nav>
+        <button type="button" class="back-btn" id="rsnBackBtn">← 返回上一頁</button>
+      </div>
+      <h1 id="rsnH1">個案與家庭介入判斷</h1>
+      <p class="lead">以一件具體日常活動為單位，綜合實際表現、認知溝通、本人意願、生活機會、家庭互動、照顧者可投入量與安全條件，整理目前最優先處理與暫時不做的事項。</p>
+      <p class="small-note" style="margin-top:-0.55rem; margin-bottom:1.1rem;">每項皆可保留「尚未確認」；本流程供臨床整理思考與取捨，不計算分數或診斷分類，亦不預設完全獨立為唯一成功標準。</p>
+      <div class="no-print">
+        <span class="small-note" style="font-weight:700; color:var(--ink);">典型情境快選（點選後可微調欄位）：</span>
+        <div class="preset-wrap" id="rsnPresets"></div>
+      </div>
+      <div class="soft-box">
+        <div class="form-grid" id="rsnForm"></div>
+        <div class="no-print" style="margin-top:0.85rem;"><button type="button" class="btn btn-sm" id="resetRsnBtn">重設全部為尚未確認</button></div>
+      </div>
+      <div id="rsnOutput" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 5. 介入方法總覽 -->
+  <section id="view-methods" class="view" aria-labelledby="mthH1">
+    <div class="reading-col">
+      <div class="top-bar no-print">
+        <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><span class="crumb-cur">介入方法</span></nav>
+        <button type="button" class="back-btn" data-route="home">← 返回首頁</button>
+      </div>
+      <h1 id="mthH1">介入方法</h1>
+      <p class="lead">依臨床方向分組瀏覽所有可運用的職能治療策略，了解適用情況、實際做法、問句示例與理論實證依據。</p>
+      <div class="toc-bar no-print" id="mthToc"></div>
+      <div id="mthAll"></div>
+    </div>
+  </section>
+
+  <!-- 6. 專業主題目錄 -->
+  <section id="view-topics" class="view" aria-labelledby="tpDirH1">
+    <div class="reading-col">
+      <div class="top-bar no-print">
+        <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><span class="crumb-cur">專業主題</span></nav>
+        <button type="button" class="back-btn" data-route="home">← 返回首頁</button>
+      </div>
+      <h1 id="tpDirH1">專業主題</h1>
+      <p class="lead">系統性瀏覽生活管理、行為建立、個案參與與家庭支持八大主題，整合表現型態對照、介入方法與相關研究。</p>
+      <div id="topicsDir"></div>
+    </div>
+  </section>
+
+  <!-- 7. 專業主題內頁 -->
+  <section id="view-topic-detail" class="view" aria-live="polite">
+    <div class="top-bar no-print" id="tpTopBar"></div>
+    <div class="topic-layout">
+      <aside class="topic-sidebar no-print" aria-label="切換專業主題">
+        <div style="font-size:0.84rem; font-weight:700; color:var(--muted); margin-bottom:0.5rem; padding-left:0.3rem;">專業主題目錄</div>
+        <div id="tpSideNav"></div>
+      </aside>
+      <div>
+        <div class="mobile-topic-switch no-print">
+          <details class="accordion" id="mobTpAcc">
+            <summary><span class="acc-title" style="margin:0; font-size:0.95rem;">切換主題</span><span class="acc-toggle" aria-hidden="true"></span></summary>
+            <div class="acc-body" style="padding:0.7rem;" id="mobTpNav"></div>
+          </details>
+        </div>
+        <div id="tpContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 案例與文獻 -->
+  <section id="view-references" class="view" aria-labelledby="refH1">
+    <div class="reading-col">
+      <div class="top-bar no-print">
+        <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><span class="crumb-cur">案例與文獻</span></nav>
+        <button type="button" class="back-btn" id="refBackBtn">← 返回上一頁</button>
+      </div>
+      <h1 id="refH1">案例與文獻</h1>
+      <p class="lead">區分已發表案例、實證應用案例與臨床推理示例，並整理本工具所依據之理論模式、中風復健指引與實證研究限制。</p>
+      <div class="toc-bar no-print">
+        <span style="font-weight:700;">頁內跳轉：</span>
+        <button type="button" class="toc-btn" data-scroll="sec-cases">案例與推理示例</button>
+        <button type="button" class="toc-btn" data-scroll="sec-theories">理論模式</button>
+        <button type="button" class="toc-btn" data-scroll="sec-evidence">中風指引與研究</button>
+      </div>
+      <section id="sec-cases" style="scroll-margin-top:80px;">
+        <h2>案例與臨床推理示例</h2>
+        <div class="tab-bar no-print" role="tablist">
+          <button type="button" class="tab-btn active" data-case-tab="all">全部</button>
+          <button type="button" class="tab-btn" data-case-tab="published_case">已發表案例</button>
+          <button type="button" class="tab-btn" data-case-tab="evidence_connection">實證應用案例</button>
+          <button type="button" class="tab-btn" data-case-tab="example">臨床推理示例</button>
+        </div>
+        <div id="casesMount"></div>
+      </section>
+      <section id="sec-theories" style="margin-top:2.4rem; scroll-margin-top:80px;">
+        <h2>理論模式與介入取向</h2>
+        <div id="theoriesMount"></div>
+      </section>
+      <section id="sec-evidence" style="margin-top:2.4rem; scroll-margin-top:80px;">
+        <h2>中風復健指引與實證研究</h2>
+        <div id="evidenceMount"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 9. 討論摘要 -->
+  <section id="view-summary" class="view" aria-labelledby="sumH1">
+    <div class="reading-col">
+      <div class="print-only">
+        <h1 style="font-size:1.35rem; margin:0;">生活管理與家庭系統｜臨床討論摘要</h1>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem;">成人神經復健職能治療臨床思考工具（不含個案姓名）</p>
+      </div>
+      <div class="top-bar no-print">
+        <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><span class="crumb-cur">討論摘要</span></nav>
+        <button type="button" class="back-btn" id="sumBackBtn">← 返回上一頁</button>
+      </div>
+      <div class="no-print">
+        <h1 id="sumH1">本次討論摘要</h1>
+        <p class="muted">供治療師整理與個案、家屬討論後的優先方向與追蹤指標。本表不要求個案姓名，不上傳亦不永久儲存；使用完畢請點清除。</p>
+      </div>
+      <div class="soft-box">
+        <div class="form-grid">
+          <div class="field full"><label for="sumGoal">本人目標（一件具體日常活動）</label><input type="text" id="sumGoal" placeholder="例：早餐時段自己準備一樣安全餐點／飯後將杯子放回固定杯墊"></div>
+          <div class="field"><label for="sumKnown">目前已知條件</label><textarea id="sumKnown" placeholder="例：提醒一次即可完成、安全無虞；平日早上家人趕時間常先代做。"></textarea></div>
+          <div class="field"><label for="sumUnknown">尚待確認（保留未知）</label><textarea id="sumUnknown" placeholder="例：尚未確認本人對平日或週末哪個時段最有把握；尚未私下了解照顧者睡眠負荷。"></textarea></div>
+          <div class="field full"><label for="sumFirstStep">現在最優先嘗試的方向與理由</label><textarea id="sumFirstStep" placeholder="例：改在週末早餐測試，由本人選一樣餐點並固定杯墊作為線索。"></textarea></div>
+          <div class="field full"><label for="sumSkip">現階段暫時不做的事項</label><textarea id="sumSkip" placeholder="例：平日趕上班時段暫不要求自己備餐；暫停晚間低效益重複練習。"></textarea></div>
+          <div class="field"><label for="sumDivision">分工方式（主導者／家屬協助增減／治療師）</label><textarea id="sumDivision" placeholder="本人：選擇餐點並依線索開始；家屬：確認安全後依約等待；治療師：下次核對紀錄。"></textarea></div>
+          <div class="field"><label for="sumReviewDate">預計回顧時間</label><input type="text" id="sumReviewDate" placeholder="例：兩週後門診／下次居家訪視"></div>
+          <div class="field"><label for="sumIndicators">下次觀察指標</label><textarea id="sumIndicators" placeholder="例：五次有機會的早餐中，自行開始與提醒後開始次數、安全與疲勞、家屬是否更趕。"></textarea></div>
+          <div class="field"><label for="sumAdjust">更換策略、減量或停止條件</label><textarea id="sumAdjust" placeholder="例：若機會增加仍未啟動，改查提示理解與意願；若家屬負荷上升或有安全疑慮，立即恢復協助。"></textarea></div>
+        </div>
+        <div class="no-print" style="margin-top:1.15rem; display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" class="btn btn-primary" id="copySumBtn">複製文字摘要</button>
+          <button type="button" class="btn" id="printSumBtn">列印摘要</button>
+          <button type="button" class="btn" id="clearSumBtn">清除全部欄位</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 理論簡介彈窗 -->
+<div class="modal-backdrop no-print" id="theoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h2 id="modalTitle" style="margin:0; font-size:1.18rem;"></h2>
+      <button type="button" class="btn btn-sm" id="closeModalBtn">關閉</button>
+    </div>
+    <div id="modalBody" style="font-size:0.94rem;"></div>
+    <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid var(--line);">
+      <button type="button" class="btn btn-soft btn-sm" id="modalGoRefsBtn">前往案例與文獻頁查看完整書目 →</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {
+  theories: {
+    moho: { name: "人類職能模式（MOHO）", cite: "Taylor RR 編。Kielhofner’s Model of Human Occupation，第 5 版。Wolters Kluwer。", exp: "從意志、習慣化、表現能力及環境支持四個層面，理解人為何參與或退縮。", guide: "辨識中風後失落的生活角色與日常節奏，檢查環境是否保留讓本人動手的空間。", note: "適合作為整體職能治療觀點。", links: [] },
+    peo: { name: "人－環境－職能模式（PEO）", cite: "Law 等，1996。The Person-Environment-Occupation Model。", exp: "職能表現取決於個人能力、環境條件與活動要求三者之間的適配程度。", guide: "透過調整時段、家庭分工、物理擺設、協助等級或拆解步驟改善適配度。", note: "強調環境與任務要求皆為可調整的介入切入點。", links: [["Law 等（1996）DOI", "https://doi.org/10.1177/000841749606300103"]] },
+    comb: { name: "COM-B 行為模式", cite: "Michie、van Stralen、West，2011。The behaviour change wheel。", exp: "行為發生需同時具備能力（Capability）、機會（Opportunity）與動機（Motivation）。", guide: "先檢查現場是否有實際執行機會與必要技能，避免把缺機會誤判為缺動機。", note: "屬行為條件分析架構，非單一治療技術。", links: [["Michie 等（2011）DOI", "https://doi.org/10.1186/1748-5908-6-42"]] },
+    impl: { name: "執行意圖（Implementation Intentions）", cite: "Gollwitzer，1999。Implementation intentions。", exp: "將抽象意願轉化為「當特定情境出現，我就做某步驟」的具體連結，有助降低啟動阻力。", guide: "將行動綁定在每天穩定發生的事件與視覺線索上，並事先準備備案。", note: "源自一般行為研究，應用於中風族群屬間接依據。", links: [["Gollwitzer（1999）DOI", "https://doi.org/10.1037/0003-066X.54.7.493"]] },
+    habit: { name: "習慣形成研究（Habit Formation）", cite: "Lally 等，2010。How are habits formed?。", exp: "行為在穩定情境重複執行後所需心力可能下降，自動化速度因人而異，偶爾中斷不代表失敗。", guide: "區分短期出席與日常自動化，中斷後從下一次可行機會接續；不可指定固定養成天數。", note: "源自一般行為研究；若中風者仍需外部提示，長期保留有效線索同樣合理。", links: [["Lally 等（2010）DOI", "https://doi.org/10.1002/ejsp.674"]] },
+    se: { name: "自我效能理論（Self-Efficacy）", cite: "Bandura，1977。Self-efficacy。", exp: "個人對完成特定任務的把握度會影響嘗試意願與堅持度，且可能與實際能力存在落差。", guide: "安排安全、可歸因於本人努力的具體成功經驗，取代空泛鼓勵。", note: "2025 中風自我管理系統性回顧顯示自我效能未見顯著改善（證據確定性低），不可過度保證。", links: [["Bandura（1977）DOI", "https://doi.org/10.1037/0033-295X.84.2.191"]] },
+    sdt: { name: "自我決定理論（SDT）", cite: "Ryan、Deci，2000。Self-determination theory。", exp: "自主感、勝任感與關係連結受支持時較能維持內在動機；催促與控制易引發抗拒。", guide: "提供真實選擇、允許拒絕、先約定求助訊號，給回饋前先詢問意願。", note: "屬一般動機理論，應用於家庭互動需兼顧安全底線。", links: [["Ryan & Deci（2000）DOI", "https://doi.org/10.1037/0003-066X.55.1.68"]] },
+    mi: { name: "動機式晤談（MI）", cite: "Miller WR、Rollnick S。Motivational Interviewing。Guilford Press。", exp: "對改變常同時存在想改變與維持現狀的矛盾心理；外部說服易引發防衛，探索本人理由較能鬆動停滯。", guide: "以開放提問、反映傾聽、重要性與信心尺，引導本人說出改變理由。", note: "屬合作式溝通風格與諮商取向；中風應用須配合語言與認知條件調整。", links: [] },
+    act: { name: "接納與承諾治療（ACT）", cite: "Hayes 等，2006。Acceptance and commitment therapy。", exp: "試圖逃避難過、挫折或看見變慢的不適感時，往往同時遠離真正重視的生活方向。", guide: "釐清個人價值，探索是否願意帶著暫時不適跨出可行小步。", note: "屬特定心理治療取向；單次價值提問僅屬參考概念，持續情緒困擾須轉介心理專業。", links: [["Hayes 等（2006）DOI", "https://doi.org/10.1016/j.brat.2005.06.006"]] },
+    cbt: { name: "認知行為治療（CBT）", cite: "Beck JS。Cognitive Behavior Therapy: Basics and Beyond，第 3 版。Guilford Press。", exp: "特定情境、負向預測、情緒與迴避行為會互相維持。", guide: "確認無真實批評後，於安全低風險活動中比較預期與實際結果。", note: "屬特定心理治療取向；持續憂鬱焦慮須進一步評估與轉介。", links: [] },
+    coop: { name: "日常職能表現認知取向（CO-OP）", cite: "中風應用見 Henshaw 等（2011），AJOT, 65, 55–63。", exp: "透過本人自選生活目標與「目標－計畫－執行－檢查」歷程，以引導發現形成個人策略。", guide: "讓個案先說出計畫，實作後一起檢核調整，而非直接給標準答案。", note: "為特定認知介入方法，完整施作需核對原始教材。", links: [["Henshaw 等（2011）DOI", "https://doi.org/10.5014/ajot.2011.09010"]] },
+    mc: { name: "多情境取向（Multicontext Approach）", cite: "中風應用見 Nagelkop 等（2021），OTHC, 35, 249–267。", exp: "著重活動進行中的自我覺察、錯誤監測與策略跨任務轉移。", guide: "分開觀察口頭能否說出困難與做事當下能否發現調整，於相似任務中練習比較。", note: "與 CO-OP 分列，完整施作須核對原始教材。", links: [["Nagelkop 等（2021）DOI", "https://doi.org/10.1080/07380577.2021.1919954"]] },
+    stress: { name: "照顧壓力歷程模式", cite: "Pearlin 等，1990。Caregiving and the stress process。", exp: "長期照顧要求會外溢影響工作、關係、睡眠與健康；實質支持與替手是關鍵緩衝。", guide: "優先刪減可移除的次級壓力源，補足實際替手與正式資源。", note: "源自一般照顧壓力研究，移用於中風照顧屬間接依據。", links: [["Pearlin 等（1990）DOI", "https://doi.org/10.1093/geront/30.5.583"]] }
+  },
+  evidence: {
+    nice2023: { title: "NICE NG236 成人中風復健指引（2023）", design: "英國 NICE 臨床指引", pop: "成人中風者及其家庭與照顧者", find: "建議共同訂定有意義目標、支持家庭參與、提供可近性溝通資訊並評估照顧者需求。", lim: "屬英國照護體系指引，引用具體建議須核對原文；服務轉介需依台灣現行資源調整。", links: [["NICE NG236 原文", "https://www.nice.org.uk/guidance/ng236/chapter/Recommendations"]] },
+    sm2025: { title: "2025 中風自我管理系統性回顧", design: "系統性回顧（依公開摘要整理）", pop: "中風族群", find: "對健康相關生活品質平均效益小；自我效能未見顯著改善。", lim: "自我效能結果證據確定性低，臨床不可保證自我管理必然提升自我效能。", links: [["PubMed 40275483", "https://pubmed.ncbi.nlm.nih.gov/40275483/"]] },
+    tracs2013: { title: "TRACS 結構化照顧者訓練試驗（2013）", design: "群集隨機對照試驗（依公開摘要整理）", pop: "中風者及其非正式照顧者", find: "結構化照顧者訓練在六個月主要結果上未見組間顯著差異。", lim: "保留無差異結果，避免將家屬訓練量或陪伴時數直接等同於較佳預後。", links: [["PubMed 24054816", "https://pubmed.ncbi.nlm.nih.gov/24054816/"]] },
+    nguyen: { title: "Nguyen 等人：中風後疲勞與睡眠 CBT 先導隨機試驗", design: "先導隨機對照試驗（n = 15，依公開摘要整理）", pop: "具疲勞與睡眠困擾之中風者", find: "疲勞結果呈現正向訊號。", lim: "樣本數極小（15 人），僅支持特定方案進一步研究，不能外推至所有動機或家庭衝突。", links: [["PubMed 28521579", "https://pubmed.ncbi.nlm.nih.gov/28521579/"]] }
+  },
+  cases: [
+    { key: "nagelkop2021", cat: "published_case", label: "已發表案例", title: "中風後執行功能與自我覺察：多情境取向單案報告", cite: "Nagelkop ND 等，2021。Occupational Therapy in Health Care, 35, 249–267。", ctx: "阿根廷住院復健，一名 41 歲中風者具執行功能及自我覺察困難。", inv: "採多情境取向聚焦工具性日常生活活動策略使用與自我監測。", out: "活動進行中覺察、策略使用與功能表現改善，但標準化覺察問卷未見改變。", lim: "住院期單案無法推論居家長期成效或因果療效；依公開摘要整理。", take: "分開觀察「口頭能否說出困難」與「做事當下能否發現並調整」。", topics: ["健康與自我管理", "個案參與與行動條件"], links: [["原文 DOI", "https://doi.org/10.1080/07380577.2021.1919954"], ["PubMed 34039245", "https://pubmed.ncbi.nlm.nih.gov/34039245/"]] },
+    { key: "henshaw2011", cat: "published_case", label: "已發表案例", title: "由本人選擇生活目標：CO-OP 雙案例研究", cite: "Henshaw E 等，2011。American Journal of Occupational Therapy, 65, 55–63。", ctx: "兩位年長女性中風者，目標為改善日常職能參與。", inv: "接受 CO-OP，以個人自選生活目標與問題解決引導治療。", out: "指出達成日常職能目標的可能性。", lim: "摘要不足以重建治療劑量與細節；雙案無法代表整體療效。", take: "讓本人先說計畫、實作後再調整；具溝通困難者須搭配支持性表達。", topics: ["健康與自我管理", "個案參與與行動條件"], links: [["原文 DOI", "https://doi.org/10.5014/ajot.2011.09010"], ["PubMed 21309372", "https://pubmed.ncbi.nlm.nih.gov/21309372/"]] },
+    { key: "ooi2023", cat: "published_case", label: "已發表案例", title: "中風後心理調適：遠距接納與承諾治療單一個案研究", cite: "Ooi J & Steverson T，2023。The Cognitive Behaviour Therapist, 16, e31。", ctx: "一名工作年齡男性中風者面臨心理調適困難。", inv: "透過遠距方式接受接納與承諾治療（ACT）。", out: "含基線、介入後與追蹤評估，報告正向調適訊號。", lim: "單案無法確立因果；引用細項須核對全文與勘誤，不可推論單次提問對所有人有效。", take: "當難過與迴避限制重要生活活動，可探索仍想投入的生活方向，必要時轉介心理專業。", topics: ["個案參與與行動條件"], links: [["原文 DOI", "https://doi.org/10.1017/S1754470X23000260"], ["勘誤 DOI", "https://doi.org/10.1017/S1754470X23000351"]] },
+    { key: "mack2024", cat: "evidence_connection", label: "實證應用案例", title: "中風照顧者的職能治療評估與介入：AJOT 實證應用專欄", cite: "Mack A & Hildebrand M，2024。American Journal of Occupational Therapy, 78(2)。", ctx: "屬 AJOT Evidence Connection 專欄，以中風者照顧者為例呈現職能治療評估與介入。", inv: "將照顧者本人納入評估與介入對象。", out: "呈現以實證為基礎的照顧者介入架構。", lim: "公開摘要不足以確認是否為單一真實病歷，獨立標示為實證應用案例，不混入已發表真實病例。", take: "將照顧者本人視為有生活需求的服務對象，主動詢問最需減輕哪段照顧工作。", topics: ["家庭觀念與支持條件", "家庭互動與協助方式", "照顧負荷與支持資源"], links: [["原文 DOI", "https://doi.org/10.5014/ajot.2024.050496"]] }
+  ],
+  examples: [
+    {
+      key: "ex_home", title: "動態推理案例一｜很認真復健，回家卻什麼都不做",
+      obs: ["65 歲男性，中風後八個月。", "表示很想恢復、可理解指令、治療期間配合度高。", "回家後很少自主活動，太太每天需提醒並認為先生太懶。"],
+      hyp: ["復健動機不足或缺乏自我管理能力。", "記憶或執行功能啟動困難。", "沒有建立生活習慣。", "家庭互動影響自主性，或活動對本人缺乏意義。"],
+      more: "進一步觀察發現：個案會自行使用手機、準時安排看球賽，也會主動聯絡朋友。但太太已把所有家務與生活事項全部處理好，每天要求個案完成的主要是治療師交代的重複復健動作。",
+      judge: "個案在部分生活活動中具備主動行動能力。優先應確認復健活動對本人的意義、家庭是否保留參與機會，以及自主選擇與被要求活動之間的差異。",
+      theories: [["moho", "探索原有角色、興趣與生活習慣"], ["comb", "檢視日常生活是否提供行動機會"], ["sdt", "增加選擇權與自主性"], ["mi", "探索本人想改變的生活內容"], ["peo", "調整家庭分工與活動情境"]],
+      next: ["有機會仍無法自行開始 → 進一步觀察啟動能力。", "能開始但很快停止 → 確認疲勞與活動難度。", "只願做自己選擇的活動 → 重新討論復健目標。", "家屬仍習慣接手 → 進一步處理家庭互動與時間壓力。"]
+    },
+    {
+      key: "ex_pace", title: "動態推理案例二｜狀況好做太多、面臨結束密集復健的生活節奏調整",
+      obs: ["58 歲女性，中風後十個月，門診密集復健即將結束。", "行走與單手功能已進步，但生活方式仍維持剛出院時的保守模式。", "精神好時一口氣做家務兩小時，接下來兩三天極度疲勞不想動。"],
+      hyp: ["耐力不足或體力尚未恢復。", "未建立活動節奏調整與能量保存策略。", "面臨結束密集復健的轉換期焦慮。"],
+      more: "盤點一週作息發現：她怕退步而在體力最好那天「一次補做」，且家人仍代辦所有採買外出；她擔心沒有固定治療課後就會退步。",
+      judge: "核心問題是「活動節奏劇烈擺盪」與「轉換期缺乏可持續結構」。介入應從動作訓練轉向能量保存、分段節奏與結案後的生活錨點。",
+      theories: [["peo", "將兩小時家務拆成每日 20 分鐘分段與省力擺設"], ["moho", "盤點想恢復的外出與社交角色"], ["coop", "共訂遇疲勞或變故的自我檢核備案"], ["habit", "建立每週兩至三個結案後低負擔生活錨點"]],
+      next: ["仍反覆透支 → 檢視怕退步的焦慮或家屬期待。", "持續極度疲勞失眠 → 回報醫療團隊評估身體原因。", "家人仍不敢放手外出 → 實際進行一次社區外出試走確認安全。"]
+    }
+  ],
+  breakfast: {
+    title: "情境示例｜想自己準備早餐，在家卻總是等太太端來",
+    intro: "同一段互動，從不同理論切入會看見不同待確認假設與下一個問題（不可同時當成既定事實）：",
+    rows: [
+      ["moho", "以前負責全家早餐，現在失去角色與晨間節奏。", "「以前的早餐裡，你最想先接回哪一部分？」", "保留由他決定並準備一樣安全餐點的機會。"],
+      ["comb", "願意也做得到，但平日趕上班沒有留給他動手的機會。", "「避開平日趕上班，改週末或前一晚備料會不會比較有空間？」", "先調時段、分工或預先備物，觀察機會增加後是否參與。"],
+      ["act", "在意照顧家人，但看見自己變慢而難過退縮。", "「如果難過暫時還在，你願意先為家人做哪一件小事？」", "釐清家庭價值，同意下嘗試低負擔小步；持續低落則轉介。"],
+      ["cbt", "預測「只要我做，大家一定會嫌慢」。", "「你擔心家人會有什麼反應？最近真的發生過嗎？」", "先確認有無真實批評，選低風險任務比較預期與實際。"],
+      ["stress", "太太平日趕上班且睡眠不足，已經沒有餘裕等待教學。", "「早上哪一段最趕？哪件事先不用陪著練會輕鬆一點？」", "改週末或選不需額外陪伴的任務，檢查是否增加照顧時間。"]
+    ]
+  },
+  methodGroups: [
+    { key: "g1", title: "生活安排與活動調整", items: ["reschedule", "role", "pacing", "transition"] },
+    { key: "g2", title: "習慣建立與行動啟動", items: ["cue", "stacking", "barrier", "monitor"] },
+    { key: "g3", title: "動機與自主參與", items: ["prompt_obs", "comm", "mi_amb", "mi_ruler", "act_step", "cbt_test", "ba_peer"] },
+    { key: "g4", title: "認知支持與自我管理", items: ["plan_adapt", "guided", "shared"] },
+    { key: "g5", title: "家庭溝通與協助方式", items: ["align", "handoff", "graded", "feedback"] },
+    { key: "g6", title: "照顧者支持與減負", items: ["burden_cut", "backup"] }
+  ],
+  methods: {
+    reschedule: { t: "重新安排一天的活動", one: "適合整天喊累、常呆坐等待，或費力活動排在疲勞高峰時段。", when: "作息失衡、平日假日落差大，或做完復健就無力參與生活。", steps: ["以「昨天」畫出一天，標出最有精神、最常等待與最想自己決定的時段。", "比較中風前後作息，將一件費力活動調到精神較佳時段。", "刻意保留不安排任務的休息時間。"], q: ["「拿昨天來看：哪個時段最有精神？哪個時段最常在等別人？」"], ex: "將原本排在下午三點疲勞高峰的洗澡移至上午十點，下午保留午休，參與度隨之提升。", f: "本人自選活動是否增加？隔天疲勞是否變重？", adj: "記憶昨天困難改記今天早中晚；若仍極度疲勞回報醫療團隊。", th: ["moho", "peo"], tx: "MOHO 關注日常慣例與角色，PEO 協助調整個人精力與時段適配。", why: "攤開一天作息往往能立刻看見問題是排錯時段而非不想動。", ev: "屬臨床日常安排策略，本工具未確認單日盤點對中風者之直接隨機試驗。", evk: [], sc: ["rehab_shrinks_life", "clinic_vs_home"] },
+    role: { t: "用重視的生活角色取代重複練習", one: "適合排滿單調復健作業、生活越來越縮小且失去興趣的個案。", when: "全部時間投入重複動作練習，原有家務、社交或興趣角色完全停擺。", steps: ["盤點中風前最在意的 2 至 3 個生活角色。", "選出安全可行的小片段，與家屬協商用真實活動取代一項低意願重複作業。", "備妥工具並保留每週社交或純休息時間。"], q: ["「如果這項動作變容易一點，你最想拿來做哪件以前會做的事？」"], ex: "用固定砧板切飯後水果取代半小時插棒練習，找回照顧家人的角色感。", f: "一週內主動投入該活動次數、滿意度與家庭衝突變化。", adj: "體力差距大時拆出決策或部分參與版本；若本人覺得不再重要則重新選擇。", th: ["moho", "sdt"], tx: "MOHO 強調角色認同與意志，SDT 指出真實選擇能支持自主動機。", why: "連結重視的生活角色比增加重複時數更能帶動持續行動。", ev: "NICE NG236 支持有意義個人目標；Henshaw 等（2011）雙案呈現自選生活目標可行性。", evk: ["nice2023"], ck: ["henshaw2011"], sc: ["rehab_shrinks_life", "expectation_gap"] },
+    pacing: { t: "能量保存與活動節奏調整", one: "適合狀況好做太多、接下來好幾天極度疲勞不想動的個案。", when: "長期在過度透支與完全躺平間擺盪。", steps: ["辨識疲勞前兆（動作變慢、專注下降、易怒），約定在累垮前先停下。", "將費力任務拆成 15 至 20 分鐘分段執行，穿插短暫靜態休息。", "搭配坐姿備料、推車等省力擺設，把體力留給最在意的活動。"], q: ["「做到第幾分鐘會開始覺得身體變重？分成上午一半、下午一半會不會比較穩？」"], ex: "將兩小時客廳整理拆成每日 15 分鐘分段並固定午休，一週總參與反而更穩。", f: "劇烈疲勞發作頻率與每週穩定參與天數。", adj: "若合併嚴重失眠或體力驟降，回報醫療團隊評估。", th: ["peo", "moho"], tx: "PEO 調整任務時間結構與省力工具，讓需求符合中風後能量上限。", why: "穩定低波峰節奏比高強度爆發更容易長期維持生活。", ev: "NICE NG236 重視疲勞管理；Nguyen 等先導試驗（n=15）顯示疲勞睡眠 CBT 有正向訊號，但樣本極小不可外推。", evk: ["nice2023", "nguyen"], sc: ["rehab_shrinks_life"] },
+    transition: { t: "結案後的長期維持與生活轉換", one: "適合即將結束密集復健、或功能進步卻仍維持剛出院生活的個案。", when: "面臨出院、減頻或結案，個案與家屬不知接下來如何運作。", steps: ["結案前數週試跑「沒有治療師提醒的一週」。", "共訂 2 至 3 項長期生活錨點（如每週固定社區散步或自理家務）。", "寫下何時需回診或求助的紅旗訊號（跌倒、功能退步、照顧者負荷驟升）。"], q: ["「沒有每週來醫院後，你最擔心生活裡哪一件事會停掉？」"], ex: "結案前改以「每週三次自己泡早茶＋週末巷口買報紙」為生活錨點並銜接社區據點。", f: "試跑後確認錨點可行性與是否過度依賴單一家人。", adj: "轉換期焦慮高時銜接社區復健、長照據點或病友團體。", th: ["moho", "habit", "peo"], tx: "MOHO 與習慣研究強調將行動嵌入穩定角色與社區環境以長期維持。", why: "建立沒有治療師也能運轉的生活結構，而非把醫院課表搬回家。", ev: "NICE NG236 支持長期自我管理與社區連結（需依台灣資源調整）。", evk: ["nice2023"], sc: ["rehab_shrinks_life"] },
+    cue: { t: "建立固定的生活提示", one: "適合願意做、提醒一次就能完成，但常忘記開始的個案。", when: "有意願但缺啟動線索；先確認看得見提示、知道下一步且安全。", steps: ["先記平常情形，確認實際有多少「有機會自己做」的次數。", "連結穩定事件寫下具體行動（如吃完早餐把杯子放回固定杯墊）。", "本人挑選視覺線索並示範試做；家人依約等待，勿撤除必要身體協助。"], q: ["「把杯墊放固定位置，看到它就知道下一步，還是你有更順的做法？」"], ex: "餐桌固定角落貼明顯杯墊，太太先等兩分鐘不搶先代收，減少反覆碎念。", f: "以實際有機會次數為分母，分記自行開始、提醒後開始與家屬代做（無機會）。", adj: "看不到就換位置，不知步驟就簡化；提示有效且負擔小可長期保留。", th: ["comb", "impl", "habit", "moho"], tx: "COM-B 查環境機會，執行意圖提供事件觸發結構，習慣研究提醒短期出席不等於自動化。", why: "把家人口頭催促轉成中性環境線索，同時改善遺忘與互動摩擦。", ev: "執行意圖與習慣研究源自一般行為研究（間接依據）；杯墊為情境示例。", evk: [], sc: ["clinic_vs_home", "needs_reminders", "overhelping"] },
+    stacking: { t: "習慣串聯", one: "適合每天已有穩定作息，想順手帶入一件新行動的個案。", when: "常忘記「找時間」練習，但已有固定習慣（如量血壓、泡早茶）。", steps: ["找出每天幾乎一定會做的穩定事件。", "將新行為緊接在後，寫成「當我做完 A，我就接著做 B」。", "先只串聯一件負擔最小的新行為。"], q: ["「每天一定會做的事有哪些？哪一件後面最順手多加兩分鐘小動作？」"], ex: "將患側手擦拭桌面直接接在每天早上放茶壺之後，不需額外找時間。", f: "兩週內該既有事件發生時，新行為跟著啟動的比例。", adj: "若原本錨點不穩定，換成另一個每天固定發生的時段。", th: ["impl", "habit", "moho"], tx: "執行意圖與習慣研究指出依附既有穩定線索比憑空記憶更易啟動。", why: "借力既有生活慣例，大幅減少額外記憶與決策負荷。", ev: "源自一般行為研究（Gollwitzer 1999；Lally 等 2010），屬間接依據。", evk: [], sc: ["clinic_vs_home", "needs_reminders"] },
+    barrier: { t: "降低開始行動的門檻", one: "適合治療室會做、回家沒做，或工具難拿導致遲遲沒開始的個案。", when: "居家準備繁瑣、動線不順或門檻過高讓人還沒開始就累。", steps: ["將物品預先放在順手、安全且固定位置。", "共訂「低負擔版本」（精神好做 10 分鐘，累時只做 2 分鐘或第一步）。", "必要時搭配單手輔具降低挫敗感。"], q: ["「回家要做這件事之前，最麻煩、最容易卡住的第一步是什麼？」"], ex: "把毛巾從高衣櫃改放客廳矮桌籃子，約定累時只摺一條也算完成。", f: "預先備物後的實際啟動次數與低負擔版本完成率。", adj: "降到最低仍無法啟動時，改查執行啟動困難、疲勞或真實意願。", th: ["peo", "comb"], tx: "PEO 與 COM-B 指出降低物理環境阻力能直接提升行動機會。", why: "回家沒做常不是缺乏毅力，而是居家啟動成本比治療室高。", ev: "屬環境改造與行動機會調整之臨床策略。", evk: [], sc: ["clinic_vs_home", "wants_no_action"] },
+    monitor: { t: "自我監測與即時回饋", one: "適合遇外出或生病漏做兩天就放棄，或需要具體進步回饋的個案。", when: "容易把偶爾中斷視為失敗，或不清楚自己有沒有做到。", steps: ["選最不費力的紀錄方式（如月曆打勾），避免紀錄變成壓力。", "事先約定中斷後恢復規則：「漏掉一次不算失敗，從下一次機會直接接續」。", "回顧時肯定中斷後重新接回來的能力。"], q: ["「如果下雨或身體不舒服停了兩天，你打算怎麼從下一次輕鬆接回來？」"], ex: "桌曆只記有出門的日子，約定停超過兩天就先下樓走五分鐘接回來。", f: "中斷後是否能順利恢復，以及紀錄是否造成額外負擔。", adj: "若打勾造成被監視感或焦慮，立即改採口頭回顧。", th: ["habit", "impl", "se"], tx: "習慣研究顯示偶爾中斷不摧毀基礎；具體紀錄亦提供即時回饋。", why: "預先設計中斷備案能避免一次小挫折讓整個計畫停擺。", ev: "Lally 等（2010）屬間接依據；2025 自我管理回顧提醒監測不一定提升自我效能。", evk: ["sm2025"], sc: ["clinic_vs_home"] },
+    prompt_obs: { t: "觀察個案需要多少提示", one: "適合被形容為「叫不動、不配合、懶」，需區分啟動困難、疲勞或意願時。", when: "說想進步卻沒開始，需先釐清身體不適、啟動困難與真實意願。", steps: ["先檢查疼痛、睡眠、疲勞與安全，確認本人此刻想不想參與。", "依序比較三種條件：① 自由開始 → ② 單一步驟提示 → ③ 示範第一步後接續。", "若本人明確拒絕或太累，尊重拒絕與休息，不強迫施壓。"], q: ["「現在身體會累或痛嗎？是想不到第一步怎麼起頭，還是開始後太吃力？」"], ex: "坐在餐桌前不動，把湯匙放手邊並示範第一口後即自行吃完半碗，確認是啟動困難而非拒絕。", f: "不同任務分開記錄：哪個條件一改，參與就不同？", adj: "單步或示範有效則轉向固定提示；近期突退步優先查急性身體或情緒變化。", th: ["comb", "moho", "sdt"], tx: "COM-B 區分能力與動機，MOHO 區分表現能力與意志，SDT 尊重拒絕保全自主。", why: "直接比較三種提示條件能快速破除不配合標籤，找到真正卡點。", ev: "NICE NG236 強調尊重選擇與個別評估；此現場比較屬臨床觀察做法。", evk: ["nice2023"], sc: ["wants_no_action"] },
+    comm: { t: "使用支持性溝通確認意願", one: "適合疑似失語、聽理解困難或表達緩慢，避免誤判為不想做。", when: "回應少、點頭搖頭不一致，或家屬反映講半天沒反應。", steps: ["放慢語速、一次一重點並留足夠等待時間，不替本人回答。", "提供實物、照片、圖卡或大字關鍵詞二選一（含先休息選項）。", "比較純口語與示範手勢差異，並將有效做法交班給家人或外籍照顧者。"], q: ["（拿兩樣實物或圖卡）「今天先試這個，還是這個？或者先休息？」"], ex: "表達性失語個案對口頭問穿衣沉默，拿出喜歡的外套與器材指選後立刻指向外套配合。", f: "改用圖卡實物後，表達偏好與主動參與是否改變。", adj: "中重度失語與語言治療師合作建立一致溝通輔助工具。", th: ["moho", "comb", "sdt"], tx: "COM-B 與 MOHO 視溝通為能力與環境可近性，SDT 強調能表達選擇才具自主權。", why: "改變溝通媒介能還原個案真實想法，避免把表達受限當成拒絕。", ev: "NICE NG236 建議提供可近性溝通支持；Henshaw 等（2011）延伸亦提醒調整表達。", evk: ["nice2023"], ck: ["henshaw2011"], sc: ["wants_no_action"] },
+    mi_amb: { t: "探索改變的矛盾與理由（動機式晤談）", one: "適合在想改變與維持現狀間拉扯、對勸說容易防衛的個案。", when: "面對建議敷衍點頭卻不動，或內心同時存有期待與顧慮。", steps: ["暫停說服，用開放提問探索「維持現狀的好處」與「改變的好處」。", "反映傾聽兩難（如想自己來又怕慢吞吞麻煩家人）。", "引導本人說出「若有一點改變，對自己最重要的理由」。"], q: ["「繼續由家人幫忙有哪些方便？開始自己試一點點，又有哪些你期待的改變？」"], ex: "問了不練的好處後，個案坦言不練就不會一直看到自己笨拙也不會被唸，釐清後改從私下小事開始。", f: "是否開始主動說出個人想法，防衛反應是否下降。", adj: "具失語者搭配支持性溝通；明確不想改變則尊重界線。", th: ["mi", "sdt"], tx: "MI 認為矛盾是常態，外部施壓反增抗拒，由本人說出改變理由較能鬆動停滯。", why: "打破「治療師一直勸、個案一直躲」的僵局。", ev: "MI 為成熟合作式晤談取向（Miller & Rollnick），中風應用須配合認知語言調整。", evk: ["nice2023"], sc: ["wants_no_action"] },
+    mi_ruler: { t: "評估重要性與信心", one: "適合快速分辨個案是「覺得不重要」還是「重要但沒把握」。", when: "目標看似合理卻推不動，需區分價值感不足或自我效能不足。", steps: ["請本人以 0 到 10 分評估重要度與目前把握度。", "問「為什麼是這個分數而非更低？」引導說出既有理由與資源。", "問「需要多什麼條件才可能加 1 至 2 分？」據此調目標或難度。"], q: ["「0 到 10 分，這件事有多重要？有多有把握做到第一步？要加一分需要改哪裡？」"], ex: "洗澡重要度 9 分但把握度 3 分，追問發現怕滑倒，加裝扶手防滑墊後把握度升至 7 分。", f: "調整條件後把握度與實際嘗試意願是否提升。", adj: "重要度極低時直接重新協商目標，而非硬推原計畫。", th: ["mi", "se"], tx: "MI 雙尺技術精準區分價值動機與自我效能，避免用錯方向。", why: "兩分鐘內就能決定該換目標還是該降難度加輔具。", ev: "屬 MI 常用臨床技巧；數字僅供會談引導，非標準化量表。", evk: [], sc: ["wants_no_action"] },
+    act_step: { t: "帶著不適跨出符合價值的小步", one: "適合能力尚可，但因看見自己變慢難過而迴避重要生活的個案。", when: "在意原本生活與家人，卻因動手勾起失落或丟臉而乾脆不做。", steps: ["接住難過與失落，不急著說服不要難過。", "聊聊這件事背後真正重視的生活價值。", "同意下詢問是否願帶著暫時不適嘗試一件很小的可行步驟；持續低落須轉介心理專業。"], q: ["「如果看見自己變慢的難過暫時還在，為了你在乎的生活，你願意先試哪一件小事？」"], ex: "曾是家中大廚因切菜慢不進廚房，連結「參與家人晚餐」價值後先從餐桌挑青菜開始。", f: "符合本人價值的生活參與是否增加，情緒是否影響安全睡眠。", adj: "不想談感受則尊重界線改調環境；單次提問非完整 ACT 治療，持續困擾務必轉介。", th: ["act"], tx: "參考 ACT 概念：連結價值有助在難過未完全消失前仍採取可行小步。", why: "提供不需「先變開心才能開始」的低心理門檻選項。", ev: "Ooi & Steverson（2023）遠距 ACT 單案有正向訊號，但單案無法確立因果且須核對勘誤。", evk: [], ck: ["ooi2023"], sc: ["wants_no_action"] },
+    cbt_test: { t: "在安全活動中檢驗擔心與預測", one: "適合害怕失敗、預期「做了會被嫌慢或搞砸」而不敢開始的個案。", when: "實際能力足夠但把握度極低，因特定負向預測持續迴避。", steps: ["問出最擔心什麼，確認是否源於真實發生的批評或催促。", "若家人確實常催促，優先協調家庭互動而非只要求個案調適。", "同意下選安全低風險小步試做，完成後核對預期與實際結果。"], q: ["「你最擔心會發生什麼？最近真的發生過嗎？選最安全一步試一次看結果好嗎？」"], ex: "怕端水灑出被唸，確認家人配合後先練習餐桌旁移半杯溫水，核對實際結果鬆動擔憂。", f: "對該步驟把握度是否改變、迴避是否減少。", adj: "若屬真實安全風險則優先改輔具；持續焦慮憂鬱須轉介專業。", th: ["cbt", "se"], tx: "參考 CBT 檢視預測與迴避循環；自我效能理論強調親身成功經驗。", why: "讓個案在安全邊界內親眼驗證結果，比口頭保證更有力。", ev: "Nguyen 等疲勞睡眠 CBT 先導試驗（n=15）限特定方案，不能外推至所有動機或衝突。", evk: ["nguyen"], sc: ["wants_no_action"] },
+    ba_peer: { t: "行為活化與同儕支持", one: "適合整天在家看電視提不起勁，或覺得「只有我變成這樣」的個案。", when: "生活缺乏愉悅成就感而越不動越低落，或感到孤立無援。", steps: ["先挑 1 至 2 件五分鐘低體力愉悅小事（澆花、聽老歌、通話老友）排進固定時段。", "同意下連結中風病友團體、社區據點或同儕示範，看見相似處境者的實作經驗。", "留意配對合適性，避免造成過度比較壓力。"], q: ["「不用管復健，這週有沒有哪一件五分鐘、做完會讓今天還不錯的小事？」"], ex: "退縮在家兩月，先從每天陽台澆花五分鐘與參加病友聚會開始，逐步找回生活動力。", f: "每週愉悅小活動頻率、精神狀態與正向人際連結。", adj: "排斥團體則維持一對一安排；持續明顯憂鬱症狀務必轉介身心醫療。", th: ["moho", "cbt", "se", "sdt"], tx: "行為活化以微小正向活動打破退縮循環；同儕示範提供自我效能替代經驗與關係支持。", why: "不必等情緒變好才動，先有微小愉快連結，動力才有機會回溫。", ev: "NICE NG236 建議提供同儕與社區支持資訊（依台灣社區與病友團體資源）。", evk: ["nice2023"], sc: ["wants_no_action", "rehab_shrinks_life"] },
+    plan_adapt: { t: "練習遇到變故時的調整方式", one: "適合固定情境能執行，但遇疲勞、外出或沒人幫忙就停擺的個案。", when: "能照表執行但尚無法自行因應行程變動或身體不適。", steps: ["共訂精簡一週行動計畫（1 至 2 項），避免紀錄造成負擔。", "請本人說出遇特別累、臨時外出或沒人幫時怎麼調整及何時求助。", "明確醫療界線：健康監測與用藥依醫療團隊建議，不自行調藥。"], q: ["「這週如果做到一半特別累或臨時出門，你打算怎麼調整？出現什麼訊號就先停？」"], ex: "下雨就連日不散步，預先寫下備案：下雨改客廳走五分鐘，頭暈則直接休息並告知家人。", f: "遇突發狀況能否自行調整或適時求助？追蹤是否造成負擔？", adj: "口頭說得出但當下察覺不到錯誤者，改於真實任務練習覺察或採共同管理。", th: ["coop", "se"], tx: "參考 CO-OP 計畫與檢查歷程，區分能執行與能管理。", why: "讓生活安排在真實變動的居家環境中能持續運作。", ev: "NICE NG236 支持自我管理；2025 回顧顯示生活品質效益小、自我效能未顯著改善。", evk: ["nice2023", "sm2025"], ck: ["henshaw2011"], sc: ["clinic_vs_home"] },
+    guided: { t: "引導發現與問題解決", one: "適合認知理解尚可，希望學會自己解決問題並跨任務運用的個案。", when: "直接教標準動作回家就忘，但自己想出的策略記得較牢。", steps: ["由本人選一項重視目標，先不急著示範標準答案。", "引導練習「目標 → 計畫 → 執行 → 檢查」：先說做法、試做、再看哪裡卡住。", "以提問引導個案歸納自己的策略，並在不同相似任務比較適用性。"], q: ["「剛剛滑掉的時候，你覺得手或東西放哪裡會比較穩？下次想怎麼改？」"], ex: "單手開瓶蓋滑動，透過提問讓個案自行想出用止滑墊壓桌角再轉，並類推到保鮮盒。", f: "不同相似任務中能否自行提出計畫並於當下檢查調整。", adj: "認知記憶或覺察受限較顯著者，改採固定流程與外部提示。", th: ["coop", "mc"], tx: "CO-OP 以引導發現促進個人策略形成，多情境取向強化跨任務轉移與活動中覺察。", why: "自己發現的策略在居家情境更容易記住與彈性修正。", ev: "Henshaw 等（2011）雙案與 Nagelkop 等（2021）單案具參考價值；完整施作須核對原始教材。", evk: ["nice2023"], ck: ["henshaw2011", "nagelkop2021"], sc: ["clinic_vs_home"] },
+    shared: { t: "分階段移交責任或共同管理", one: "適合家人全包不敢放手，或一次全放手卻漏步驟出狀況的情境。", when: "把獨立看成全有全無，或口頭會說但執行容易混亂。", steps: ["把任務拆成三段：規劃（決定時機與準備）、執行（動手）、檢查（確認安全完成）。", "先移交最有把握且風險最低的一段，其餘暫維持共同管理。", "分開觀察口頭說出與做事當下能否發現錯誤調整。"], q: ["「規劃、動手做、做完檢查這三段，你最有把握先接手哪一段？哪一段先一起管比較安心？」"], ex: "用藥管理改為家人週日分藥盒（規劃）、本人每日服藥（執行）、睡前一起核對空槽（檢查）。", f: "移交該段後的完成度、錯誤察覺率與雙方焦慮壓力。", adj: "錯誤率升或有安全疑慮立即收回或加核對表；顯著認知限制者將穩定共同管理定為合理目標。", th: ["mc", "coop", "peo"], tx: "多情境取向分開評估口頭與線上覺察，PEO 協助調整家庭分工適配。", why: "切段移交兼顧安全與尊嚴，避免全包依賴或貿然放手挫敗。", ev: "Nagelkop 等（2021）單案顯示線上覺察改善但問卷未變；2025 回顧提醒自我管理效益有限。", evk: ["nice2023", "sm2025"], ck: ["nagelkop2021"], sc: ["clinic_vs_home", "needs_reminders"] },
+    align: { t: "協調個案與家屬的期待", one: "適合本人與家屬對進步定義落差大，或不同家庭成員意見分歧。", when: "家屬急看動作恢復、本人想顧尊嚴體力，或決策者與實際照顧者要求不同。", steps: ["盡可能分別詢問本人、主要照顧者及相關成員（含獨居支持者、外籍照顧者）。", "把抽象期待轉譯成兩週內可觀察的具體生活表現。", "共同只選一項近期目標，核對對本人的意義與對照顧者的負擔。"], q: ["（分別詢問）「接下來兩週只能先改變一件生活小事，你最希望是什麼？」"], ex: "子女要走兩千步，同住父母只要夜間如廁穩；分別傾聽後對齊近期以夜間如廁安全為共同目標。", f: "各方是否清楚同一項近期目標與可接受風險界線。", adj: "短期難一致時劃分互不衝突時段；家屬焦慮過高同步盤點照顧負荷。", th: ["peo", "stress"], tx: "PEO 視家庭期待為環境因素，照顧壓力歷程指出角色期待衝突是次級壓力源。", why: "目標未對齊前再多居家練習都會變成拉鋸戰。", ev: "NICE NG236 建議共同訂定目標；Mack & Hildebrand（2024）強調納入照顧者需求。", evk: ["nice2023"], ck: ["mack2024"], sc: ["expectation_gap", "pushback"] },
+    handoff: { t: "透過回示與簡短交班對齊照顧方式", one: "適合不同照顧者做法矛盾，或家屬口頭說懂回家卻做不出來。", when: "白天看護與晚上家人做法衝突，或家屬執行方式不安全耗神。", steps: ["示範後請實際照顧者親自回示一次，確認哪一步困難或不安全。", "坦誠核對照顧者願意且有餘裕承擔的步驟，刪去在家做不到的項目。", "為多人照顧或外籍照顧者製作 3 至 5 點圖示或翻譯簡短交班單（何時等、何時幫、何時停）。"], q: ["「這幾步裡哪一步回家最順手？哪一步其實沒時間或不放心做？」"], ex: "白天看護全代穿、晚上太太要自穿；製作雙語圖示交班卡統一先套患側袖、等十秒、求助再幫。", f: "各方是否知道何時等、何時幫、何時停，以及壓力是否上升。", adj: "壓力增加立即簡化步驟而非追加訓練。", th: ["peo", "stress"], tx: "PEO 強化社會環境一致性，照顧壓力模式提醒勿轉嫁過重教學責任。", why: "現場回示與簡短交班才能確保不同照顧者間安全且一致。", ev: "NICE NG236 支持照顧者訓練；TRACS（2013）顯示訓練量增加未見六個月顯著差異。", evk: ["nice2023", "tracs2013"], ck: ["mack2024"], sc: ["overhelping", "expectation_gap"] },
+    graded: { t: "約定求助訊號與分級協助", one: "適合家屬太快接手代勞，或不知放手多少才安全的情境。", when: "怕出事或趕時間搶先代做，或貿然撤除協助導致危險挫敗。", steps: ["先確認安全底線（跌倒、燙傷、嗆咳），有疑慮時保留必要保護。", "本人與家人約定明確求助訊號（如說「幫我一下」或舉手）。", "依任務比較六級支持：等待 → 調物 → 簡短提示 → 示範 → 部分協助 → 接手，彈性增減。"], q: ["「可否照平常方式一起做一次？需要幫忙時希望用哪句話叫家人，之前先等幾秒可以嗎？」"], ex: "穿褲慢三秒太太就接手引發冷戰；約定站穩安全下先等十秒，拉不上再說幫我拉後面。", f: "同時看完成份量、主動性、互動壓力與安全。", adj: "減少協助後失敗或衝突增加，立刻恢復必要協助。", th: ["peo", "sdt", "stress"], tx: "PEO 分級調整環境適配，SDT 交回控制權，明確界線亦降低家屬焦慮。", why: "在全代勞與全放手間建立清楚階梯，兼顧安全與自主。", ev: "NICE NG236 支持家庭安全參與；TRACS（2013）提醒勿過度要求家屬。", evk: ["nice2023", "tracs2013"], sc: ["overhelping", "needs_reminders", "pushback"] },
+    feedback: { t: "詢問意願後再給回饋", one: "適合家屬反覆糾正動作催促加快，導致越陪越吵或個案拒絕練習。", when: "互動充滿糾正催促，本人沉默、生氣或說「你做就好」。", steps: ["觀察真實互動：誰先開始、家人何時糾正、本人如何回應。", "區分安全底線（必須立刻提醒）與動作小瑕疵（可先不糾正）。", "約定延遲幾秒觀察，給建議前先問「現在想不想聽」，每次只講一個重點並先肯定已做到。"], q: ["（給家屬）「你現在想不想聽我給一個小建議，還是先照你的方式試試看？」"], ex: "吃飯每口被糾正手肘，改約定不嗆咳就不糾正，提醒前先問意願，用餐氣氛緩和。", f: "互動壓力是否下降、嘗試頻率是否回升、安全是否維持。", adj: "張力仍高時暫將回饋角色交回治療師或改用無聲環境提示。", th: ["sdt", "peo"], tx: "SDT 指出控制式糾正傷害自主與關係，詢問式回饋較能維持合作。", why: "本人沒準備好聽時給糾正，再正確的建議都會變成衝突導火線。", ev: "NICE NG236 重視尊重個人自主與家庭支持溝通。", evk: ["nice2023"], sc: ["pushback"] },
+    burden_cut: { t: "減輕照顧者的負擔", one: "適合家屬睡眠不足、易怒自責、工作衝突，或已明顯耗竭時。", when: "照顧者接近身心極限，任何新增練習都會加速系統崩潰。", steps: ["安排私下表達負荷的空間，盤點時間、體力、睡眠、情緒、經濟、交通、工作與健康。", "將照顧與復健工作分四類：必須保留、能簡化、能分工、可暫停。", "今天立刻刪減或暫停至少一項低效益任務，保護可用休息時間與照顧者自我照顧。"], q: ["（私下詢問）「如果再撐一個月，哪件事最難？你最希望哪一段工作先輕鬆一點？」"], ex: "太太上班又陪練睡不到五小時，私下會談後暫停晚間重複伸展，保留移位安全並改週末備餐。", f: "照顧者是否出現可用休息時間？必要照顧有無中斷？", adj: "刪減後仍無法負荷或出現嚴重失眠情緒警訊，立刻連結替手與專業支持。", th: ["stress", "moho"], tx: "照顧壓力歷程模式優先削減可移除次級壓力源；MOHO 提醒照顧者也有自身生活角色。", why: "家屬耗竭時不先減負，任何復健計畫都無法在居家長期落實。", ev: "NICE NG236 強調支持照顧者；TRACS（2013）提醒訓練量不等於減負；Mack & Hildebrand（2024）視照顧者為服務對象。", evk: ["nice2023", "tracs2013"], ck: ["mack2024"], sc: ["caregiver_burnout", "overhelping", "pushback"] },
+    backup: { t: "建立替手與連結支持資源", one: "適合單人獨撐無替手、獨居缺人力支持，或遇突發無人接手的家庭。", when: "完全無法喘息、缺緊急備援，或獨居個案需高度日常協助。", steps: ["盤點輔具、喘息、居服、交通、社工、長照與社區資源及親友替手。", "獨居高協助需求者優先確認基本照顧與緊急求助管道，不可用手機提醒取代必要人力。", "指定誰負責聯繫與回報時間，寫下緊急備援順序（台灣服務資格與 1966 依官方現行公告）。"], q: ["「如果你明天突然發燒要休息半天，現在有誰能立刻接手？這週由誰打電話問資源？」"], ex: "獨居單側無力者欲靠手機鬧鐘洗澡，改優先申請居服沐浴、裝扶手並建緊急救援聯絡。", f: "替手真的能接手嗎？資源申請進度？必要照顧有無中斷？", adj: "家屬無力聯繫時由治療師轉介醫院社工師或出院準備個管師銜接。", th: ["stress", "peo"], tx: "照顧壓力模式強調實質替手緩衝壓力，PEO 將輔具與社區資源視為環境擴展。", why: "把資源變成具體聯絡行動與緊急備援，才不靠單人意志硬撐。", ev: "NICE NG236 建議連結照顧者與社區資源（依台灣制度調整）；Mack & Hildebrand（2024）強調串聯支持。", evk: ["nice2023"], ck: ["mack2024"], sc: ["caregiver_burnout"] }
+  },
+  scenarios: [
+    { key: "clinic_vs_home", title: "治療室會做，回家卻沒有做", sub: "動作或認知能力在治療室已能表現，回到家卻很少實際發生。", intro: "治療室與居家的空間動線、時間壓力、提示方式與家庭分工截然不同，這常不是個案偷懶，而是居家條件沒有對上。", causes: [["家裡其實沒有練習機會", "確認一週內有幾次真的輪得到本人動手，還是都被家人先做好。"], ["少了環境線索與備物", "居家若物品收在深處、沒有固定提示，常還沒開始就放棄。"], ["策略未能跨情境轉移", "口頭說得出做法，回到家遇干擾卻無法當下調整。"], ["居家疲勞或時段錯配", "確認安排練習的時段是否剛好落在最累的時候。"]], confirm: ["「回家這幾天，這件事大概有幾次真的有空檔自己試？最常卡在哪一步？」", "分開記錄「實際有機會次數」與「家屬已代做次數」，不把無機會誤算為不配合。"], invs: [["cue", "提醒一次就能做、安全無虞，只是常忘記開始時。"], ["barrier", "居家準備工具太麻煩或門檻過高時。"], ["stacking", "已有穩定日常作息，適合順手串聯新行為時。"], ["shared", "治療室說得出步驟，回家容易漏步混亂時。"]], f: "以實際有機會次數為分母追蹤自行開始與提醒後開始；若機會增加仍無啟動，轉查理解、啟動或意願。", ck: ["nagelkop2021", "henshaw2011"], evk: ["nice2023", "sm2025"], next: [["使用介入判斷整理優先順序", "綜合能力、意願與家庭機會。", "reasoning"], ["深入閱讀「習慣與行為建立」", "看環境線索、習慣串聯與動態推理案例。", "topic/habits"], ["閱讀案例：很認真復健，回家卻什麼都不做", "看如何隨新線索修正臨床判斷。", "references/cases"]] },
+    { key: "wants_no_action", title: "說想進步，卻一直沒有行動", sub: "口頭表達想恢復，實際卻遲遲沒開始，有時被形容為「懶」或「不配合」。", intro: "歸因為態度之前，須先拆解疲勞、疼痛、失語溝通、執行啟動困難、內在矛盾、害怕失敗與生活機會。", causes: [["疲勞、疼痛或睡眠不足", "詢問身體不適，或觀察是否開始後很快體力不支停下。"], ["失語或理解表達受限", "用實物或圖片二選一測試，避免把表達受限誤判為不配合。"], ["執行功能啟動困難", "比較自由開始、單一步驟、示範三種條件；示範後能接續偏向啟動問題。"], ["矛盾心理、難過或害怕失敗", "用重要性信心尺或開放提問，辨別是否因變慢難過或怕被嫌慢而迴避。"], ["缺意義或沒機會", "確認是否為本人想做的事；被代做不可算成拒絕。"]], confirm: ["「我們先分開看：是想不到第一步、身體太累，還是擔心做不好？」", "現場比較自由開始、單步提示、示範三種條件反應；若近期突全面停擺，優先查急性身體與情緒變化。"], invs: [["prompt_obs", "還不清楚是啟動困難、疲勞還是不想做時。"], ["comm", "回應少、疑似失語或表達困難時。"], ["mi_ruler", "想快速分辨覺得不重要還是重要但沒把握時。"], ["mi_amb", "在想改變與維持現狀間拉扯、對勸說防衛時。"], ["act_step", "因看見自己變慢難過而迴避重要生活時。"], ["cbt_test", "擔心做不好被嫌慢、把握度低於實際能力時。"]], f: "不同任務分開記錄哪個條件一改參與就不同；尊重明確拒絕；持續低落無望須評估轉介。", ck: ["ooi2023", "nagelkop2021"], evk: ["nice2023", "nguyen"], next: [["深入閱讀「個案參與與行動條件」", "看個案六大觀察面向的表現型態對照表。", "topic/participation"], ["使用介入判斷整理優先順序", "綜合能力、意願與家庭支持。", "reasoning"], ["瀏覽更多動機與自主參與方法", "查看行為活化與同儕支持等策略。", "methods"]] },
+    { key: "needs_reminders", title: "每件事都需要別人提醒", sub: "不提醒就不會動，家人每天反覆叮嚀到身心俱疲。", intro: "需區分記憶遺忘、啟動困難、缺乏環境線索，以及家人是否還沒等機會出現就提前提醒。", causes: [["缺乏固定環境或事件線索", "提醒一次就能做完者，常缺明顯視覺或事件觸發點。"], ["家人提醒節奏過密", "觀察是否每隔幾秒就催，本人來不及自行啟動。"], ["步驟太多易漏", "開始做了卻常漏後面步驟，需拆解或固定流程。"], ["顯著記憶認知限制", "換多種提示仍無法自行啟動時，長期保留低負擔線索本就是合理目標。"]], confirm: ["「最近一次自己記得做成功是什麼時候？當時旁邊有什麼提示？」", "現場請家人先等十秒不提醒，觀察個案反應。"], invs: [["cue", "提醒一次就能完成且安全無虞時。"], ["graded", "家人容易太快提醒或接手，需約定等待與求助訊號時。"], ["shared", "多步驟規劃易亂，適合分階移交或共同管理時。"]], f: "記錄有機會次數中自行開始比例與互動壓力；提示有效且負擔小可長期保留。", ck: ["nagelkop2021"], evk: ["nice2023"], next: [["深入閱讀「習慣與行為建立」", "看固定提示與習慣串聯。", "topic/habits"], ["深入閱讀「家庭互動與協助方式」", "了解等待與分級協助。", "topic/interaction"]] },
+    { key: "overhelping", title: "家屬幫了很多，個案卻越來越依賴", sub: "家屬出於擔心或趕時間搶先代勞，個案動手機會越來越少。", intro: "直接責怪家屬「幫太多」通常無效，重點在先確保安全、理解趕時間壓力，並找出低風險切入時段。", causes: [["平日趕時間或沒餘裕等", "詢問哪個時段最趕，許多代勞在週末或空檔可調整。"], ["擔心安全不敢放手", "問清伸手代勞那一瞬間最怕發生什麼危險。"], ["缺少求助訊號與分工", "雙方沒約定何時等何時幫，家屬只能猜測接手。"], ["多照顧者做法不一致", "白天看護全代勞、晚上家人要自做，導致習慣等待。"]], confirm: ["「可否照平常方式一起做一次給我看？」", "區分趕時間時段（效率優先）與不趕時間時段（保留參與機會）。"], invs: [["graded", "願意調整但不知何時等何時幫時。"], ["handoff", "多位照顧者或外籍看護需統一協助界線時。"], ["burden_cut", "家屬其實是因為太趕太累才全代做時。"], ["cue", "家人願退後，但個案需固定線索啟動時。"]], f: "同時看完成份量、主動性、安全與家屬時間壓力；若造成危險或更趕先恢復協助。", bf: true, ck: ["mack2024"], evk: ["nice2023", "tracs2013"], next: [["判斷目前適合的家庭介入方式", "綜合意願、互動與照顧負荷。", "reasoning"], ["深入閱讀「家庭互動與協助方式」", "看等待、求助訊號與早餐五理論示例。", "topic/interaction"], ["查看「家庭觀念與支持條件」對照表", "檢視不同家屬參與型態的介入方向。", "topic/family_beliefs"]] },
+    { key: "pushback", title: "家屬越積極，個案越抗拒", sub: "家屬認真盯進度與糾正動作，兩人卻越陪越吵，個案拒絕練習。", intro: "高陪伴時數不等於高品質支持，常伴隨高張力控制感與家屬焦慮外溢。", causes: [["頻繁糾正催促傷害自主感", "每步都被提醒姿勢速度，讓本人覺得怎麼做都不對。"], ["把動作標準看得比關係重要", "確認家屬只看時數標準，還是也看情緒疲勞。"], ["家屬焦慮與負荷外溢", "高積極常伴隨「沒進步就是我沒顧好」的自責緊繃。"]], confirm: ["（分別詢問）「最近一起練時，哪個瞬間最讓你覺得壓力大或想放棄？」", "觀察一段真實陪伴的回饋語氣與糾正頻率。"], invs: [["feedback", "互動充斥動作糾正催促、個案明顯防衛生氣時。"], ["align", "雙方對進步標準與練習量落差極大時。"], ["graded", "需把何時要幫忙的主導權交回個案時。"], ["burden_cut", "家屬急迫感源自長期耗竭高壓時。"]], f: "追蹤衝突是否減少與嘗試意願回升；若仍頻繁衝突暫將回饋角色交回治療師。", ck: ["mack2024"], evk: ["nice2023", "tracs2013"], next: [["判斷目前適合的家庭介入方式", "綜合個案意願、家屬互動與照顧負荷。", "reasoning"], ["查看更多家庭溝通與協助方法", "了解等待、提示、回饋與家庭分工。", "topic/interaction"], ["閱讀相關臨床案例", "了解不同介入方式如何運用。", "references/cases"]] },
+    { key: "expectation_gap", title: "個案與家屬的期待不同", sub: "本人想照自己步調過生活，家屬卻急著恢復動作，或不同家人意見分歧。", intro: "目標未在家庭內部對齊時，居家建議常落空；也常見決策者與現場實際照顧者要求矛盾。", causes: [["對「有進步」定義不同", "家屬看遠期動作恢復，個案看眼前尊嚴與少受苦。"], ["可接受風險界線不同", "本人願冒小風險換自主，家屬以零意外為原則。"], ["決策者與實際照顧者不同人", "未同住家人提要求，同住照顧者承受執行壓力。"]], confirm: ["分別詢問本人、主要照顧者與關鍵成員：「接下來兩週最希望生活裡改變哪一件事？」", "確認實際照顧者（含外籍照顧者）真正有餘裕承擔的部分。"], invs: [["align", "各方目標模糊或明顯衝突，需落地成單一近期表現時。"], ["handoff", "決策者與實際照顧者不同人，或多人做法不一致時。"], ["role", "家屬只重重複復健、忽略本人重視生活角色時。"]], f: "下次核對各方是否清楚同一近期目標與風險界線。", ck: ["mack2024", "henshaw2011"], evk: ["nice2023"], next: [["深入閱讀「家庭觀念與支持條件」", "看家庭六大觀察面向表現型態對照。", "topic/family_beliefs"], ["使用介入判斷整理優先順序", "平衡本人意願、家屬期待與照顧負荷。", "reasoning"]] },
+    { key: "rehab_shrinks_life", title: "每天都在復健，生活卻越來越少", sub: "行程被復健填滿，原有角色、外出、社交與休息都被擠掉。", intro: "把「練滿幾小時」當唯一指標，易使個案陷入慢性疲勞與只剩病人角色，生活世界越練越小。", causes: [["把復健時數等同於進步", "確認是否忽略生活滿意度與隔天疲勞。"], ["失去原有角色與自主時間", "比較中風前後作息，看一天有多少時間由本人決定。"], ["活動節奏擺盪或結案焦慮", "狀況好做太多隔天躺平，或不知結案後怎麼過。"]], confirm: ["「拿昨天來看，除了復健和休息，哪一段是你自己選的、像回到原本生活的？」", "盤點中風前最在意的 2 至 3 個角色。"], invs: [["reschedule", "作息失衡、缺乏休息或整天等待被安排時。"], ["role", "重複作業太多，需用真實角色取代低意義練習時。"], ["pacing", "狀況好做太多、隔天極度疲勞不想動時。"], ["transition", "即將結束密集復健或功能進步仍維持出院生活時。"]], f: "追蹤本人自選活動與生活滿意度是否增加、隔天疲勞是否減輕。", ck: ["henshaw2011"], evk: ["nice2023"], next: [["深入閱讀「生活型態與日常安排」", "看生活管理九面向與六項延伸情境。", "topic/lifestyle"], ["閱讀案例：狀況好做太多與結案轉換", "看如何轉向可持續生活結構。", "references/cases"]] },
+    { key: "caregiver_burnout", title: "家屬已經快撐不住了", sub: "照顧者睡眠不足、身心耗竭、工作與照顧兩頭燒，或完全沒有替手。", intro: "照顧系統已近崩潰時，優先順序不是加功課，而是私下傾聽、立刻刪減低效益任務並建立實質備援。", causes: [["在本人面前不敢說真實負荷", "提供私下會談盤點睡眠、體力、情緒、工作與健康。"], ["承擔過多高耗能低效益任務", "區分必須保留的安全照顧與今天就能暫停的練習。"], ["缺乏實質替手與正式資源", "問「明天突然發燒誰能接手？」確認真實備援。"], ["獨居或單人照顧高需求者", "不可用手機提醒取代必要人力，優先連結正式資源。"]], confirm: ["（私下詢問）「如果這種狀態再撐一個月，哪件事最難？」", "盤點輔具、喘息、居服、社工或長照資源並確認聯繫人。"], invs: [["burden_cut", "出現明顯疲憊、失眠或緊繃，需立刻刪減任務時。"], ["backup", "家中無替手、無法喘息或獨居缺乏人力支持時。"]], f: "確認照顧者是否出現可用休息時間、替手能否接手、必要照顧有無中斷；缺安全照顧立刻連結團隊資源。", ck: ["mack2024"], evk: ["nice2023", "tracs2013"], next: [["深入閱讀「照顧負荷與支持資源」", "完整了解減負與在地資源盤點。", "topic/burden"], ["使用介入判斷確認暫時不做的事項", "避免在耗竭時追加無效負擔。", "reasoning"]] }
+  ],
+  clientObs: [
+    { name: "復健價值感", q: "如果這件事容易一些，你最想用來做什麼？", rows: [["認為練習與想過的生活無關", "缺乏個人意義連結", "暫停單調重複作業，改以本人重視生活角色切入"], ["只說「快點好起來」，說不出具體用途", "目標過於抽象", "轉譯成兩週內可觀察的具體生活片段"], ["對特定角色（泡茶、煮菜、外出）有期待", "具明確內在價值", "以該角色為核心設計安全小步驟"], ["當下最在意減少疼痛、疲勞或自己如廁", "務實生理需求優先", "尊重眼前最務實價值，先改善舒適與尊嚴"]] },
+    { name: "自我效能", q: "哪一步最沒把握？", rows: [["還沒嘗試就認為一定失敗", "缺乏成功預期", "降低難度、建立可歸因於自身努力的成功經驗"], ["做得到，但一直需要治療師或家人肯定", "對自己表現缺乏把握", "建立自我檢查與客觀判斷能力"], ["順利時願意做，遇到失敗就放棄", "信心容易受挫折影響", "安排適度挑戰與失敗後的調整備案"], ["願意嘗試，也能自行修改方法", "對自身能力有信心", "增加自主決策與引導發現問題解決"], ["高估自己的能力，忽略實際困難與風險", "自我判斷與表現有落差", "提供客觀回饋、任務中覺察、風險辨識與必要支持"]] },
+    { name: "復健情緒", q: "想到要練，最擔心什麼？", rows: [["看見自己變慢就難過、想躲開", "失落與情緒迴避", "接住感受並參考 ACT 概念，帶著不適跨出符合價值小步"], ["強烈擔心做不好會被家人嫌慢丟臉", "負向預測與人際壓力", "確認有無真實批評，於安全低風險活動檢驗預測"], ["偶爾煩躁、今天單純想休息", "常見復健疲憊反應", "允許休息彈性調整，不過度病理化"], ["持續情緒低落、無望感、嚴重失眠退縮", "疑似顯著情緒困擾", "暫緩加壓，進一步評估並適當轉介心理專業"]] },
+    { name: "執行意圖", q: "下一次在哪裡、什麼時候做？", rows: [["口頭說每天會練，說不出時間地點", "停留在抽象意願", "寫成「當某事件出現，我就做某步驟」並預先備物"], ["寫好計畫但常忘記看或換情境中斷", "記憶或線索不足", "改採顯眼視覺線索、習慣串聯與中斷恢復規則"], ["能清楚說出時間、地點與變故備案", "計畫具體可行", "進入實作追蹤，記錄實際有機會中的執行比例"]] },
+    { name: "啟動與持續", q: "沒開始，還是開始後停了？", rows: [["遲遲不動，給單步或示範就能接續", "執行啟動困難", "重點放外部線索、預先備物與第一步簡化"], ["能開始，做幾分鐘因手痠喘或分心停下", "持續負荷或疲勞限制", "調整任務長度、能量保存與分段，檢查疼痛睡眠"], ["根本輪不到自己動手，家人已先做完", "缺乏實際機會", "不可歸因啟動困難或拒絕，優先調家庭分工時段"]] },
+    { name: "自主性", q: "如果由你決定，哪些想保留、哪些想換掉？", rows: [["所有行程被家人團隊排滿，只被通知", "自主權受限", "提供真實二選一，歸還部分時段與活動選擇權"], ["明確表達不想做某練習或今天要休息", "清楚表達拒絕", "尊重拒絕停止施壓，協商其他有意義選擇"], ["急性期或高度疲勞時希望信任者幫忙決定", "暫時性決策負荷過高", "減少選項數量，提供有限低負擔選擇"]] }
+  ],
+  familyObs: [
+    { name: "復健期待", q: "什麼改變會讓你覺得有進步？", rows: [["期待短期內完全恢復中風前功能", "期待與現況落差大", "拆解為兩週內可觀察的具體生活表現"], ["家屬與本人對目標完全不同步", "家庭目標分歧", "分別傾聽後對齊單一近期生活目標"], ["期待務實（如夜間如廁更穩、少跌倒）", "具清楚生活導向", "直接強化並圍繞該生活目標規劃"]] },
+    { name: "復健信念", q: "你怎麼判斷這次練習有幫助？", rows: [["認為每天練滿時數、滿頭大汗才有效", "以時數等同成效", "改用主動參與、安全、隔天疲勞與氣氛來看成效"], ["害怕休息一天就會退步", "對退步高度焦慮", "說明過度疲勞影響，建立可持續節奏"], ["重視生活品質與關係勝過動作標準", "支持性復健信念", "肯定並延伸為日常角色與長期維持"]] },
+    { name: "角色理解", q: "你覺得哪些事一定要由你負責？", rows: [["覺得沒進步就是自己沒盯緊沒顧好", "過度承擔與自責", "釐清必要安全照顧與本人自主界線"], ["決策者與現場實際照顧者不同人、矛盾", "家庭權責錯位", "納入實際照顧者協商，以現場可持續為準"], ["能清楚區分何時保護、何時放手", "角色界線清晰", "維持合作並定期檢視負荷"]] },
+    { name: "參與程度", q: "上週實際陪了哪些事情？", rows: [["不知道可以怎麼幫", "缺乏具體方法", "現場示範並請照顧者回示"], ["願意幫忙，但沒有時間", "時間資源受限", "簡化安排、改週末或選不需陪伴的小任務"], ["有時間，也願意學習", "具備投入條件", "增加適當支持技巧（等待、分級協助）"], ["非常積極，但經常代勞", "過度保護或趕時間", "約定求助訊號，增加等待與參與機會"], ["非常積極，但不斷糾正", "控制式高壓互動", "區分安全底線，調整回饋方式（先問意願）"], ["有能力協助，但已經耗竭", "照顧負荷超載", "優先減少任務、重新分工與連結替手"], ["參與很少，但個案能自主管理", "低干預穩定狀態", "維持必要聯繫與緊急備援即可"]] },
+    { name: "介入方式", q: "可否照平常的方式一起做一次？", rows: [["搶先代勞或反覆催促", "過度介入", "約定求助訊號、等待秒數與固定環境提示"], ["必要保護不足，或不同照顧者做法衝突", "支持落差或不一致", "補齊安全協助，製作圖示或雙語簡短交班單"], ["能依任務彈性等待、提示或部分協助", "具適配性支持", "肯定互動並隨個案進步微調"]] },
+    { name: "可投入量", q: "如果再維持一個月，哪件事最難？", rows: [["睡眠不足、體力耗竭、工作衝突", "照顧負荷超載", "立刻刪減低效益任務、建立替手與資源"], ["短期勉強撐住但缺緊急替手", "潛在耗竭風險", "預先盤點喘息、長照與親友備援"], ["目前體力與時間尚有餘裕", "可持續投入狀態", "維持適度分工，一個月後追蹤疲勞累積"]] }
+  ],
+  lifeExtras: {
+    dims: [["時間使用", "一天的時間都花在哪裡？有多少時間在等待？"], ["生活結構", "除了吃飯、睡覺、復健之外，還有什麼事情？"], ["職能平衡", "自我照顧、休閒、責任與休息是否符合本人需求？"], ["活動多樣性", "是否每天都只重複極少數相同的活動？"], ["生活自主性", "一天當中有多少事情是本人自己決定的？"], ["生活節奏", "是否長期在活動過多與完全躺平之間擺盪？"], ["家庭責任", "中風後哪些責任被移交？哪些可以重新協商？"], ["生活轉換", "出院、停止密集復健或照顧者改變後如何適應？"], ["長期維持", "沒有固定治療課程之後，生活如何繼續運作？"]],
+    ext: ["個案每天除了復健，好像沒有其他事情可以做。", "個案功能已經進步，但生活方式仍和剛出院時一樣。", "家屬把每天的行程安排得很滿，個案幾乎沒有選擇。", "個案在狀況好時做太多，接下來好幾天都不想動。", "即將結束密集復健，個案與家屬不知道接下來怎麼辦。", "個案已經能夠自己生活，卻仍由家人安排所有事情。"]
+  },
+  topicGroups: [
+    { title: "生活安排與管理", keys: ["lifestyle", "habits", "self_mgmt"] },
+    { title: "個案參與與行動", keys: ["participation"] },
+    { title: "家庭互動與支持", keys: ["family_beliefs", "interaction", "burden"] },
+    { title: "綜合介入判斷", keys: ["reasoning"] }
+  ],
+  topics: [
+    { key: "lifestyle", title: "生活型態與日常安排", sum: "了解個案一天怎麼過，調整活動節奏、職能平衡與結案後的生活轉換。", look: "比較中風前後典型平日與假日，盤點睡眠、疲勞時段、久坐等待、外出社交、主動與被安排活動，辨識失落角色。", do: "以昨天畫出一天，調換費力活動時段，用重視的生活角色取代重複作業，導入能量保存與結案前生活錨點。", rev: "本人自選活動是否增加？隔天疲勞是否變重？", m: ["reschedule", "role", "pacing", "transition"], th: ["moho", "peo", "sdt"], ev: ["nice2023", "nguyen"], ck: ["henshaw2011"], lifeEx: true, exKey: "ex_pace", next: [["繼續閱讀「習慣與行為建立」", "把調整好的作息轉成穩定日常習慣。", "topic/habits"], ["前往「介入判斷」整理優先順序", "綜合疲勞、意願與家庭安排。", "reasoning"]] },
+    { key: "habits", title: "習慣與行為建立", sum: "區分忘記、啟動困難與換情境中斷，透過線索、習慣串聯與低門檻建立節奏。", look: "確認最近一次成功條件，區分忘記、開始困難、中途停止與換情境中斷。", do: "連結穩定事件與視覺線索、運用習慣串聯與預先備物，設定低負擔版本與中斷後恢復規則。", rev: "分開記錄機會數、主動開始、提醒後開始與完成；短期出席不代表已自動化。", m: ["cue", "stacking", "barrier", "monitor"], th: ["moho", "comb", "impl", "habit", "peo"], ev: ["sm2025"], ck: [], exKey: "ex_home", next: [["繼續閱讀「健康與自我管理」", "進一步建立遇變故調整與共同管理。", "topic/self_mgmt"], ["查看臨床情境：治療室會做，回家卻沒有做", "檢視居家機會與提示設計。", "scenario/clinic_vs_home"]] },
+    { key: "self_mgmt", title: "健康與自我管理", sum: "區分「能執行」與「能管理」，透過引導發現與分階段移交建立可持續運作。", look: "確認能否理解健康資訊、辨識疲勞、因應變化、求助與表達偏好，區分能執行與能管理。", do: "共訂一週行動計畫預演變故調整，運用引導發現形成策略，逐項移交規劃、執行、檢查責任或共同管理。", rev: "能否自行調整或適時求助？監測是否造成負擔？用藥與健康依醫療團隊建議。", m: ["plan_adapt", "guided", "shared"], th: ["se", "coop", "mc", "peo"], ev: ["nice2023", "sm2025"], ck: ["nagelkop2021", "henshaw2011"], next: [["繼續閱讀「個案參與與行動條件」", "深入辨別啟動、溝通與動機條件。", "topic/participation"], ["前往「介入判斷」綜合評估", "決定自主管理或家庭共同管理。", "reasoning"]] },
+    { key: "participation", title: "個案參與與行動條件", sum: "辨別理解、失語、啟動、疲勞、矛盾心理與情緒迴避，呈現個案六面向表現型態對照。", look: "先確認意願，分別觀察理解、記憶、啟動、排序、持續、察覺錯誤，同步檢查疼痛、睡眠、疲勞、情緒、失語與機會。", do: "比較自由開始、單步提示與示範，提供圖片實物避免誤判失語，運用動機式晤談與價值／預測探索，尊重拒絕與休息。", rev: "什麼條件一改，參與就不同？不同任務分開記錄。", m: ["prompt_obs", "comm", "mi_amb", "mi_ruler", "act_step", "cbt_test", "ba_peer"], th: ["moho", "comb", "mi", "se", "sdt", "act", "cbt", "coop", "mc"], ev: ["nice2023", "nguyen"], ck: ["nagelkop2021", "henshaw2011", "ooi2023"], obsType: "client", next: [["繼續閱讀「家庭觀念與支持條件」", "從個案視角延伸到家庭期待與支持型態。", "topic/family_beliefs"], ["查看臨床情境：說想進步，卻一直沒有行動", "快速比對啟動、疲勞與情緒原因。", "scenario/wants_no_action"]] },
+    { key: "family_beliefs", title: "家庭觀念與支持條件", sum: "分別傾聽本人、主要照顧者與決策者，納入獨居與外籍照顧者，呈現家屬六面向表現型態對照。", look: "分別詢問本人、主要照顧者與必要成員，辨認目標落差、風險界線、健康識能、實際照顧者與決策者。", do: "各自說出最希望改變的事並對齊單一目標，示範後請照顧者回示確認餘裕，必要時用圖示翻譯交班單。", rev: "各方是否知道何時等、何時幫、何時停？高參與常伴隨高壓力。", m: ["align", "handoff"], th: ["peo", "stress"], ev: ["nice2023", "tracs2013"], ck: ["mack2024"], obsType: "family", next: [["繼續閱讀「家庭互動與協助方式」", "了解實際陪伴時的等待、求助訊號與回饋。", "topic/interaction"], ["查看臨床情境：個案與家屬的期待不同", "練習協調雙方對進步與風險的認知。", "scenario/expectation_gap"]] },
+    { key: "interaction", title: "家庭互動與協助方式", sum: "觀察真實互動，約定安全求助訊號與分級協助，減少反覆催促與過度糾正。", look: "觀察真實互動：誰先開始、家人何時接手、本人如何回應，有無催促、代做、過度糾正或不同照顧者衝突。", do: "先確認安全並約定求助訊號，依任務彈性選擇等待、調物、提示、示範、部分協助或接手，回饋前先問意願。", rev: "同時看完成份量、主動性、互動壓力與安全；衝突或風險升高時恢復必要協助。", m: ["graded", "feedback"], th: ["peo", "sdt", "stress"], ev: ["nice2023", "tracs2013"], ck: ["mack2024"], bf: true, next: [["繼續閱讀「照顧負荷與支持資源」", "互動緊張源自照顧耗竭時優先處理減負。", "topic/burden"], ["前往「介入判斷」綜合評估", "確認家屬應增加協助還是減少介入。", "reasoning"]] },
+    { key: "burden", title: "照顧負荷與支持資源", sum: "私下盤點照顧壓力、優先刪減低效益任務，建立實際替手與在地資源備援。", look: "盤點時間、體力、睡眠、情緒、經濟、交通、工作衝突、替手、照顧者健康與緊急備援，提供私下表達空間。", do: "區分必須保留、能簡化、能分工、可暫停的工作，先減一項低效益任務，盤點輔具、喘息、社工與長照資源並指定聯繫人。", rev: "照顧者是否有可用休息時間？替手真的能接手嗎？必要照顧有無中斷？", m: ["burden_cut", "backup"], th: ["stress", "peo", "moho"], ev: ["nice2023", "tracs2013"], ck: ["mack2024"], next: [["查看臨床情境：家屬已經快撐不住了", "快速檢核減負與備援步驟。", "scenario/caregiver_burnout"], ["前往「介入判斷」確認暫時不做的事項", "避免在耗竭時追加無效負擔。", "reasoning"]] },
+    { key: "reasoning", title: "個案與家庭介入判斷", sum: "綜合能力、意願、生活機會、家庭互動與照顧負荷，整理優先順序與暫時不做的事項。", isRsn: true }
+  ],
+  presets: [
+    ["明確拒絕 × 家屬耗竭 × 缺乏機會", { goal: "每天練習患側手生活任務", perf: "ind", comm: "clear", will: "refuse", opp: "lacking", fam: "exhausted", cap: "exhausted", safe: "safe" }],
+    ["能規劃、願意做、家人頻繁介入", { goal: "自己準備早餐或整理餐具", perf: "ind", comm: "clear", will: "yes", opp: "lacking", fam: "intrusive", cap: "ok", safe: "safe" }],
+    ["能執行、願意做、安排容易亂", { goal: "安排一週居家自我管理與作息", perf: "ind", comm: "exec", will: "yes", opp: "has", fam: "coop", cap: "ok", safe: "safe" }],
+    ["提醒後能做，家人不在場", { goal: "飯後自行收杯子與喝水", perf: "prompt", comm: "clear", will: "yes", opp: "has", fam: "none", cap: "unknown", safe: "safe" }],
+    ["願意做、步驟易漏、有人可陪", { goal: "自己沖泡飲品或準備點心", perf: "miss", comm: "exec", will: "yes", opp: "has", fam: "coop", cap: "ok", safe: "safe" }],
+    ["能力尚可、意願不明、家人很急", { goal: "每天回家練習生活動作", perf: "ind", comm: "clear", will: "unclear", opp: "has", fam: "intrusive", cap: "tight", safe: "safe" }],
+    ["疑似失語、願意參與、家人不知怎麼幫", { goal: "穿衣與日常選擇", perf: "prompt", comm: "aphasia", will: "yes", opp: "has", fam: "coop", cap: "ok", safe: "safe" }],
+    ["自述想做、近期突然不參與", { goal: "下床參與日常盥洗與外出", perf: "drop", comm: "unknown", will: "yes", opp: "has", fam: "coop", cap: "ok", safe: "acute" }],
+    ["需要高度協助、獨居且缺支持", { goal: "日常備餐與洗澡安全", perf: "assist", comm: "clear", will: "yes", opp: "alone", fam: "none", cap: "unknown", safe: "risk" }]
+  ]
+};
+
+const state = {
+  hash: "home",
+  scrolls: {},
+  openDetails: new Set(),
+  caseTab: "all",
+  rsn: { goal: "", perf: "unknown", comm: "unknown", will: "unknown", opp: "unknown", fam: "unknown", cap: "unknown", safe: "unknown" }
+};
+
+const esc = s => s ? String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;") : "";
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// ==================== 共用元件 ====================
+function renderMethod(mk, hint, prefix) {
+  const m = DATA.methods[mk]; if (!m) return "";
+  const id = `${prefix}_${mk}`;
+  const thBtns = (m.th || []).map(k => `<button type="button" class="theory-btn" data-theory="${k}">ⓘ ${esc(DATA.theories[k].name)}</button>`).join("");
+  const refs = [];
+  (m.th || []).forEach(k => (DATA.theories[k].links || []).forEach(l => refs.push([`${DATA.theories[k].name}：${l[0]}`, l[1]])));
+  (m.evk || []).forEach(k => (DATA.evidence[k].links || []).forEach(l => refs.push([`${DATA.evidence[k].title}（${l[0]}）`, l[1]])));
+  (m.ck || []).forEach(k => { const c = DATA.cases.find(x => x.key === k); if (c && c.links[0]) refs.push([c.title, c.links[0][1]]); });
+  const scLinks = (m.sc || []).map(sk => { const s = DATA.scenarios.find(x => x.key === sk); return s ? `<button type="button" class="btn btn-sm" data-route="scenario/${sk}">${esc(s.title)} →</button>` : ""; }).join(" ");
+
+  return `<details class="accordion" data-did="${id}" ${state.openDetails.has(id) ? "open" : ""}>
+    <summary><div>${hint ? `<span class="acc-hint">何時優先考慮：${esc(hint)}</span>` : ""}<span class="acc-title">${esc(m.t)}</span><span class="acc-desc">${esc(m.one)}</span></div><span class="acc-toggle" aria-hidden="true"></span></summary>
+    <div class="acc-body">
+      <div class="field-block"><span class="field-label">適用情況</span><p style="margin:0;">${esc(m.when)}</p></div>
+      <div class="field-block"><span class="field-label">實際做法</span><ol class="clean-list" style="margin-bottom:0;">${m.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+      <div class="field-block"><span class="field-label">可以這樣問</span><div class="quote-box" style="margin-bottom:0;">${m.q.map(q => `<div>${esc(q)}</div>`).join("")}</div></div>
+      <div class="field-block"><span class="field-label">臨床情境示例</span><p class="muted" style="margin:0;">${esc(m.ex)}</p></div>
+      <div class="field-block"><span class="field-label">後續觀察</span><p style="margin:0;">${esc(m.f)}</p></div>
+      <div class="field-block"><span class="field-label">遇到困難時可以怎麼調整</span><p style="margin:0;">${esc(m.adj)}</p></div>
+      <details class="sub-expand"><summary>理論依據與相關研究</summary>
+        <div class="sub-body">
+          <p style="margin-bottom:0.4rem;"><strong>主要理論依據（點選可看簡介）：</strong><br>${thBtns}</p>
+          <p style="margin-bottom:0.4rem;"><strong>理論如何解釋目前問題：</strong>${esc(m.tx)}</p>
+          <p style="margin-bottom:0.4rem;"><strong>為什麼可以考慮這個方法：</strong>${esc(m.why)}</p>
+          <p style="margin-bottom:0.4rem;"><strong>相關研究與適用限制：</strong>${esc(m.ev)}</p>
+          ${refs.length ? `<ul class="clean-list" style="margin:0.35rem 0 0;">${refs.map(r => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a></li>`).join("")}</ul>` : ""}
+        </div>
+      </details>
+      <div class="no-print" style="margin-top:0.9rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">${scLinks}</div>
+        <button type="button" class="btn btn-soft btn-sm" data-add-sum="${mk}">加入討論摘要 →</button>
+      </div>
+    </div>
+  </details>`;
+}
+
+function renderBreakfast(prefix) {
+  const b = DATA.breakfast, id = `${prefix}_bf`;
+  return `<details class="accordion" data-did="${id}" ${state.openDetails.has(id) ? "open" : ""} style="margin-top:0.9rem;">
+    <summary><div><span class="acc-hint" style="color:var(--caution);">情境示例</span><span class="acc-title">${esc(b.title)}</span><span class="acc-desc">比較五種理論切入同一家庭互動時的假設與問句。</span></div><span class="acc-toggle" aria-hidden="true"></span></summary>
+    <div class="acc-body"><p class="muted">${esc(b.intro)}</p>
+      ${b.rows.map(r => `<div style="padding:0.65rem 0; border-top:1px solid var(--line);">
+        <button type="button" class="theory-btn" data-theory="${r[0]}">ⓘ ${esc(DATA.theories[r[0]].name)}</button>
+        <p style="margin:0.3rem 0 0.2rem;"><strong>可能解釋：</strong>${esc(r[1])}</p>
+        <p style="margin:0 0 0.2rem;"><strong>可以這樣問：</strong>${esc(r[2])}</p>
+        <p class="muted" style="margin:0;"><strong>優先調整：</strong>${esc(r[3])}</p>
+      </div>`).join("")}
+    </div>
+  </details>`;
+}
+
+function renderExample(key, prefix) {
+  const ex = DATA.examples.find(x => x.key === key); if (!ex) return "";
+  const id = `${prefix}_${key}`;
+  return `<details class="accordion" data-did="${id}" ${state.openDetails.has(id) ? "open" : ""} style="margin-top:0.85rem;">
+    <summary><div><span class="acc-hint" style="color:var(--caution);">臨床推理示例</span><span class="acc-title">${esc(ex.title)}</span><span class="acc-desc">完整呈現初次觀察、初始假設、進一步發現、修正判斷與若沒改變的下一步。</span></div><span class="acc-toggle" aria-hidden="true"></span></summary>
+    <div class="acc-body">
+      <div class="field-block"><span class="field-label">初次觀察</span><ul class="clean-list" style="margin-bottom:0;">${ex.obs.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
+      <div class="field-block"><span class="field-label">治療師最初可能想到的原因</span><ul class="clean-list" style="margin-bottom:0;">${ex.hyp.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
+      <div class="field-block"><span class="field-label">進一步觀察</span><p style="margin:0;">${esc(ex.more)}</p></div>
+      <div class="quote-box"><strong>修正後的臨床判斷：</strong>${esc(ex.judge)}</div>
+      <div class="field-block"><span class="field-label">不同理論觀點的介入方向</span>
+        <table class="data-table"><thead><tr><th>理論觀點</th><th>介入方向</th></tr></thead><tbody>
+          ${ex.theories.map(t => `<tr><td data-label="理論觀點"><button type="button" class="theory-btn" data-theory="${t[0]}">ⓘ ${esc(DATA.theories[t[0]].name)}</button></td><td data-label="介入方向">${esc(t[1])}</td></tr>`).join("")}
+        </tbody></table>
+      </div>
+      <div class="field-block" style="margin-bottom:0;"><span class="field-label">如果介入後仍然沒有改變</span><ul class="clean-list" style="margin-bottom:0;">${ex.next.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
+    </div>
+  </details>`;
+}
+
+function renderObsTable(type, prefix) {
+  const list = type === "client" ? DATA.clientObs : DATA.familyObs;
+  const c1 = type === "client" ? "臨床表現" : "家屬表現";
+  return `<p class="small-note" style="margin-top:-0.25rem; margin-bottom:0.85rem;">以下為臨床會談與觀察參考架構（非標準化量表），用來辨別不同表現型態與介入方向；現場尚未觀察、雙方看法不同或不適用時可直接保留註記。</p>` +
+    list.map((it, i) => {
+      const id = `${prefix}_obs_${type}_${i}`;
+      return `<details class="accordion" data-did="${id}" ${state.openDetails.has(id) ? "open" : ""}>
+        <summary><div><span class="acc-title">${esc(it.name)}</span><span class="acc-desc">可以這樣問：${esc(it.q)}</span></div><span class="acc-toggle" aria-hidden="true"></span></summary>
+        <div class="acc-body"><table class="data-table" style="margin:0;"><thead><tr><th>${c1}</th><th>可能狀態</th><th>可考慮的介入方向</th></tr></thead><tbody>
+          ${it.rows.map(r => `<tr><td data-label="${c1}"><strong>${esc(r[0])}</strong></td><td data-label="可能狀態">${esc(r[1])}</td><td data-label="可考慮的介入方向">${esc(r[2])}</td></tr>`).join("")}
+        </tbody></table></div>
+      </details>`;
+    }).join("");
+}
+
+function renderNext(items) {
+  if (!items || !items.length) return "";
+  return `<div class="next-box no-print"><h2 style="margin-top:0; font-size:1.14rem;">接下來可以進一步了解</h2><div class="action-list">
+    ${items.map(it => `<button type="button" class="action-row" data-route="${esc(it[2])}"><span><span class="row-title">${esc(it[0])}</span><span class="row-desc">${esc(it[1])}</span></span><span class="row-arrow" aria-hidden="true">→</span></button>`).join("")}
+  </div></div>`;
+}
+
+// ==================== 頁面渲染 ====================
+function initStaticViews() {
+  document.getElementById("homeTopicGroups").innerHTML = DATA.topicGroups.map(g => `<div class="group-box">
+    <div class="group-title">${esc(g.title)}</div><div class="compact-list">
+      ${g.keys.map(k => { const t = DATA.topics.find(x => x.key === k); const r = t.isRsn ? "reasoning" : `topic/${t.key}`;
+        return `<button type="button" class="compact-row" data-route="${r}"><span><strong>${esc(t.title)}</strong><span class="sub">${esc(t.sum)}</span></span><span class="row-arrow" aria-hidden="true">→</span></button>`;
+      }).join("")}
+    </div></div>`).join("");
+
+  document.getElementById("scenariosDir").innerHTML = DATA.scenarios.map(s => `<button type="button" class="action-row" data-route="scenario/${s.key}"><span><span class="row-title">${esc(s.title)}</span><span class="row-desc">${esc(s.sub)}</span></span><span class="row-arrow" aria-hidden="true">→</span></button>`).join("");
+
+  document.getElementById("topicsDir").innerHTML = DATA.topicGroups.map(g => `<h2 style="margin-top:1.4rem;">${esc(g.title)}</h2><div class="action-list">
+    ${g.keys.map(k => { const t = DATA.topics.find(x => x.key === k); const r = t.isRsn ? "reasoning" : `topic/${t.key}`;
+      return `<button type="button" class="action-row" data-route="${r}"><span><span class="row-title">${esc(t.title)}</span><span class="row-desc">${esc(t.sum)}</span></span><span class="row-arrow" aria-hidden="true">→</span></button>`;
+    }).join("")}</div>`).join("");
+
+  document.getElementById("mthToc").innerHTML = `<span style="font-weight:700;">方法分組：</span>` + DATA.methodGroups.map(g => `<button type="button" class="toc-btn" data-scroll="mg-${g.key}">${esc(g.title)}</button>`).join("");
+  document.getElementById("mthAll").innerHTML = DATA.methodGroups.map(g => `<section id="mg-${g.key}" style="scroll-margin-top:80px;"><h2>${esc(g.title)}</h2>${g.items.map(mk => renderMethod(mk, "", `all_${g.key}`)).join("")}</section>`).join("");
+}
+
+function renderScenarioDetail(key) {
+  const s = DATA.scenarios.find(x => x.key === key); if (!s) { navigate("scenarios"); return; }
+  const cs = (s.ck || []).map(k => DATA.cases.find(x => x.key === k)).filter(Boolean);
+  const ev = (s.evk || []).map(k => DATA.evidence[k]).filter(Boolean);
+  document.getElementById("scenarioDetailMount").innerHTML = `
+    <div class="top-bar no-print">
+      <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><button type="button" class="crumb-btn" data-route="scenarios">臨床情境</button><span>›</span><span class="crumb-cur">${esc(s.title)}</span></nav>
+      <button type="button" class="back-btn" data-route="scenarios">← 返回臨床情境</button>
+    </div>
+    <h1>${esc(s.title)}</h1><p class="lead">${esc(s.intro)}</p>
+    <h2>可能忽略的原因</h2>
+    <table class="data-table"><thead><tr><th>可能原因</th><th>如何進一步區分</th></tr></thead><tbody>
+      ${s.causes.map(c => `<tr><td data-label="可能原因"><strong>${esc(c[0])}</strong></td><td data-label="如何進一步區分">${esc(c[1])}</td></tr>`).join("")}
+    </tbody></table>
+    <h2>可以怎麼確認？</h2><ul class="clean-list">${s.confirm.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    <h2>可以怎麼介入？</h2><p class="muted" style="margin-top:-0.3rem;">依現場觀察到的主要條件選擇最適合的方法展開查看。</p>
+    ${s.invs.map(iv => renderMethod(iv[0], iv[1], `sc_${s.key}`)).join("")}
+    ${s.bf ? renderBreakfast(`sc_${s.key}`) : ""}
+    <h2>後續觀察與調整</h2><div class="soft-box"><p style="margin:0;">${esc(s.f)}</p></div>
+    <details class="sub-expand" style="margin-top:1.6rem;"><summary>相關案例、理論與研究</summary><div class="sub-body">
+      ${cs.length ? `<h3 style="margin-top:0;">相關案例</h3>${cs.map(c => `<p style="margin-bottom:0.55rem;"><strong>${esc(c.label)}｜${esc(c.title)}</strong>（${esc(c.cite)}）<br><span class="muted">${esc(c.take)}</span> ${c.links[0] ? `<a href="${esc(c.links[0][1])}" target="_blank" rel="noopener noreferrer">原文 ↗</a>` : ""}</p>`).join("")}` : ""}
+      ${ev.length ? `<h3>中風指引與研究</h3>${ev.map(e => `<p style="margin-bottom:0.55rem;"><strong>${esc(e.title)}</strong>：${esc(e.find)} <span class="muted">（限制：${esc(e.lim)}）</span> ${e.links[0] ? `<a href="${esc(e.links[0][1])}" target="_blank" rel="noopener noreferrer">查證 ↗</a>` : ""}</p>`).join("")}` : ""}
+    </div></details>
+    ${renderNext(s.next)}`;
+}
+
+function renderTopicDetail(key) {
+  const t = DATA.topics.find(x => x.key === key);
+  if (!t || t.isRsn) { navigate(t && t.isRsn ? "reasoning" : "topics"); return; }
+  document.getElementById("tpTopBar").innerHTML = `
+    <nav class="breadcrumb" aria-label="目前位置"><button type="button" class="crumb-btn" data-route="home">首頁</button><span>›</span><button type="button" class="crumb-btn" data-route="topics">專業主題</button><span>›</span><span class="crumb-cur">${esc(t.title)}</span></nav>
+    <button type="button" class="back-btn" data-route="topics">← 返回專業主題</button>`;
+  const navHtml = DATA.topics.map(x => `<button type="button" class="side-btn ${x.key === t.key ? "active" : ""}" data-route="${x.isRsn ? "reasoning" : "topic/" + x.key}">${esc(x.title)}</button>`).join("");
+  document.getElementById("tpSideNav").innerHTML = navHtml;
+  document.getElementById("mobTpNav").innerHTML = navHtml;
+  document.getElementById("mobTpAcc").removeAttribute("open");
+
+  const toc = [["tp-obs", "臨床觀察與介入方向"]];
+  if (t.lifeEx) toc.push(["tp-life", "生活管理面向與延伸情境"]);
+  if (t.obsType) toc.push(["tp-pat", "觀察表現對照"]);
+  toc.push(["tp-mth", "實際方法"]);
+  if (t.exKey || t.bf) toc.push(["tp-case", "臨床案例"]);
+  toc.push(["tp-ref", "理論與研究"]);
+
+  const cs = (t.ck || []).map(k => DATA.cases.find(x => x.key === k)).filter(Boolean);
+  const ev = (t.ev || []).map(k => DATA.evidence[k]).filter(Boolean);
+
+  document.getElementById("tpContent").innerHTML = `
+    <h1>${esc(t.title)}</h1><p class="lead">${esc(t.sum)}</p>
+    <div class="toc-bar no-print"><span style="font-weight:700;">本頁目錄：</span>${toc.map(i => `<button type="button" class="toc-btn" data-scroll="${i[0]}">${esc(i[1])}</button>`).join("")}</div>
+    <section id="tp-obs" style="scroll-margin-top:80px;"><h2>臨床觀察</h2><p>${esc(t.look)}</p><h2>介入方向</h2><p>${esc(t.do)}</p><div class="soft-box"><strong>後續回看：</strong>${esc(t.rev)}</div></section>
+    ${t.lifeEx ? `<section id="tp-life" style="scroll-margin-top:80px;"><h2>生活管理九面向</h2><table class="data-table"><thead><tr><th>生活面向</th><th>可以深入確認的問題</th></tr></thead><tbody>${DATA.lifeExtras.dims.map(d => `<tr><td data-label="生活面向"><strong>${esc(d[0])}</strong></td><td data-label="可以深入確認的問題">${esc(d[1])}</td></tr>`).join("")}</tbody></table><h3>常見生活轉換延伸情境</h3><ul class="clean-list">${DATA.lifeExtras.ext.map(e => `<li>${esc(e)}</li>`).join("")}</ul></section>` : ""}
+    ${t.obsType ? `<section id="tp-pat" style="scroll-margin-top:80px;"><h2>${t.obsType === "client" ? "個案參與六面向表現型態對照" : "家屬參與與支持六面向表現型態對照"}</h2>${renderObsTable(t.obsType, `tp_${t.key}`)}</section>` : ""}
+    <section id="tp-mth" style="scroll-margin-top:80px;"><h2>實際方法</h2>${t.m.map(mk => renderMethod(mk, "", `tp_${t.key}`)).join("")}</section>
+    ${(t.exKey || t.bf) ? `<section id="tp-case" style="scroll-margin-top:80px;"><h2>臨床案例與示例</h2>${t.exKey ? renderExample(t.exKey, `tp_${t.key}`) : ""}${t.bf ? renderBreakfast(`tp_${t.key}`) : ""}</section>` : ""}
+    <section id="tp-ref" style="scroll-margin-top:80px;"><h2>理論與研究</h2><div class="soft-box">
+      <p style="margin-bottom:0.6rem;"><strong>主要理論（點選看簡介）：</strong><br>${t.th.map(k => `<button type="button" class="theory-btn" data-theory="${k}">ⓘ ${esc(DATA.theories[k].name)}</button>`).join("")}</p>
+      ${cs.length ? `<h3>相關案例</h3>${cs.map(c => `<p style="margin-bottom:0.5rem;"><strong>${esc(c.label)}｜${esc(c.title)}</strong>（${esc(c.cite)}）<br><span class="muted">${esc(c.take)}</span></p>`).join("")}` : ""}
+      ${ev.length ? `<h3>中風指引與研究</h3>${ev.map(e => `<p style="margin-bottom:0.5rem;"><strong>${esc(e.title)}</strong>：${esc(e.find)} <span class="muted">（限制：${esc(e.lim)}）</span></p>`).join("")}` : ""}
+    </div></section>
+    ${renderNext(t.next)}`;
+}
+
+// ==================== 階層式介入判斷（四層衝突消解） ====================
+function evalReasoning(i) {
+  const target = i.goal.trim() ? `「${i.goal.trim()}」` : "這項日常活動";
+  const tr = [], gaps = [], now = [], skip = [], obs = [], chg = [], mk = new Set();
+  let lead = "", famDir = "";
+  const labels = { perf: "實際表現", comm: "認知溝通", will: "本人意願", opp: "生活機會", fam: "家庭互動", cap: "照顧者可投入量", safe: "安全與身體情緒" };
+  const unks = Object.keys(labels).filter(k => i[k] === "unknown").map(k => labels[k]);
+  if (unks.length) gaps.push(`尚待確認：${unks.join("、")}（允許保留未知，現場先確認最關鍵一項）。`);
+
+  const hasRed = i.safe === "risk" || i.safe === "acute" || i.perf === "drop";
+  const isAloneHigh = i.opp === "alone" && (i.perf === "assist" || i.safe === "risk");
+  const isExh = i.fam === "exhausted" || i.cap === "exhausted";
+  const isRef = i.will === "refuse";
+
+  // 第一層：安全、急性紅旗、獨居高需求
+  if (i.safe === "risk") { tr.push(`安全優先：${target}存在跌倒、燙傷、嗆咳或環境安全疑慮。`); now.push("先評估環境風險與保護措施，確認必要身體協助與緊急求助方式。"); skip.push("安全排除前暫不撤除必要協助，不用純提醒取代保護。"); mk.add("graded"); }
+  if (i.safe === "acute" || i.perf === "drop") { tr.push("身體與情緒紅旗：近期突然不參與、功能驟降，或有嚴重疼痛疲勞與情緒困擾。"); now.push("先檢查疼痛、睡眠、疲勞、藥物或急性神經與情緒變化，必要時回報醫療團隊或轉介。"); skip.push("暫停加壓訓練與新增居家目標。"); mk.add("prompt_obs"); mk.add("act_step"); }
+  if (isAloneHigh) { tr.push("獨居高需求底線：需高度協助且獨居缺乏人力支持。"); now.push("優先連結居服、喘息、社工、輔具與緊急救援（台灣資格依官方現行公告）。"); skip.push("不可用手機提醒取代必要人力照顧。"); mk.add("backup"); }
+
+  // 第二層：家屬耗竭與本人明確拒絕（衝突消解）
+  if (isExh) { tr.push("家屬減負優先：照顧者雖積極或願意付出但已達負荷極限。"); now.push("私下盤點負荷，今天立刻刪減至少一項低效益任務，保護休息時間並建立替手。"); skip.push("暫停新增居家練習，不要求家屬額外教學或長時間等待陪伴。"); famDir = "減少非必要介入與教學，只保留基本安全照顧，優先休息與引入替手。"; obs.push("照顧者是否出現可用休息時間？替手能否實際接手？必要照顧有無中斷？"); chg.push("持續耗竭或缺乏安全照顧時，立刻連結跨專業團隊與正式資源。"); mk.add("burden_cut"); mk.add("backup"); }
+  if (isRef) { tr.push("尊重本人拒絕：本人明確拒絕此活動，不產生加強督促建議。"); now.push("尊重拒絕停止施壓，確認背後是否有疼痛、疲勞、害怕失敗或缺乏意義，提供其他真實選擇。"); skip.push(`暫時停止推動${target}，不在此階段強行要求創造該活動練習機會。`); if (!lead) lead = "由本人主導選擇權（含休息或更換其他生活目標），治療師協助重新協商。"; if (!famDir) famDir = "減少對此活動的催促提醒，優先維持關係品質。"; chg.push("待身體改善、找到重視的其他角色或本人主動提出時再討論。"); mk.add("role"); mk.add("mi_amb"); }
+  if (i.opp === "lacking" && (isExh || isRef)) { gaps.push("衝突消解：雖同時缺乏練習機會，但因存在「本人明確拒絕」或「家屬已耗竭」，現階段不建議立即創造此活動練習機會，已歸入暫時不做。"); }
+
+  // 第三層：失語溝通、缺乏機會、互動衝突
+  if (i.comm === "aphasia") { tr.push("支持性溝通：疑似失語或表達困難，避免誤判為不理解或不想做。"); now.push("改用圖片、實物二選一與足夠等待時間確認意願，並比較口語與示範表現。"); mk.add("comm"); mk.add("handoff"); }
+  if (!isRef && !isExh) {
+    if (i.opp === "lacking") { tr.push("缺乏生活機會：常被代勞或時段太趕，不可歸因為拒絕或沒動機。"); now.push(`針對${target}避開趕時間時段（如改週末），由本人選安全小步、家人暫緩接手。`); obs.push("以實際有機會次數為分母，分記自行開始、提醒後開始與家屬代做（無機會）。"); mk.add("cue"); mk.add("graded"); }
+    if (i.will === "yes" && i.fam === "intrusive") { tr.push("調整家庭界線：本人願意但家人頻繁介入、催促或代勞。"); now.push("確認安全後約定求助訊號與等待秒數，並改採詢問意願後再給回饋。"); lead = "由本人主導執行與發出求助訊號，家屬依約等待退後一步。"; famDir = "減少主動糾正、催促與搶先代勞，僅於安全底線或聽到求助訊號時介入。"; obs.push("同時看完成份量、主動性、互動壓力與安全。"); mk.add("graded"); mk.add("feedback"); }
+    if (i.will === "unclear" && (i.fam === "intrusive" || i.fam === "conflict")) { tr.push("探索意願與對齊期待：本人意願不明而家人急迫或分歧。"); now.push("分別傾聽目標並用重要性與信心尺區分價值感與把握度。"); famDir = "暫時降低催促與進度要求，先對齊單一近期生活表現。"; mk.add("align"); mk.add("mi_ruler"); }
+
+    // 第四層：認知執行支持與習慣
+    if (i.perf === "prompt") { tr.push("建立外部線索：提醒一次就能完成，優先測試固定生活提示與習慣串聯。"); now.push("連結每天穩定事件並放視覺線索；若長期需要，保留低負擔提示同樣合理。"); mk.add("cue"); mk.add("stacking"); }
+    else if (i.perf === "miss" || i.comm === "exec") { tr.push("認知流程與共同管理：步驟易漏或安排容易混亂。"); now.push("拆成規劃、執行、檢查三段分階移交或共同管理，並預演遇變故調整。"); if (!famDir) famDir = "維持適度結構化支持（如共同檢查或固定流程），不急著全面放手。"; mk.add("plan_adapt"); mk.add("shared"); }
+  }
+
+  if (!tr.length) { tr.push("多數條件尚未確認，先以現場觀察與簡短提問縮小範圍。"); now.push("下次先確認：① 本人想不想做？② 這週有幾次實際機會？③ 示範一次後表現是否改變？"); mk.add("reschedule"); mk.add("prompt_obs"); }
+  if (!skip.length) skip.push("暫不同時推動多項新目標，也暫不追求動作姿勢完美，先求單一小步穩定發生。");
+  if (!lead) lead = hasRed ? "由治療師與醫療團隊主導安全身體評估，再與本人及家屬共同決定。" : "由本人參與選擇目標與順手做法，治療師拆解步驟並與家屬對齊支持。";
+  if (!famDir) famDir = i.fam === "none" ? "平日無家人在場，重點放環境線索、低負擔流程與必要時連結社區支持。" : "依任務安全與當週體力提供剛剛好足夠的支持，協助可彈性增減。";
+  if (!obs.length) obs.push("實際有機會次數、本人主動參與度、安全與隔天疲勞、家庭互動壓力。");
+  if (!chg.length) chg.push("若新做法增加安全風險、隔天疲勞或家屬負擔，立即簡化步驟、恢復協助或更換目標。");
+
+  return { tr, gaps, now, skip, lead, famDir, obs, chg, mk: Array.from(mk) };
+}
+
+function renderReasoning() {
+  const i = state.rsn;
+  document.getElementById("rsnPresets").innerHTML = DATA.presets.map((p, idx) => `<button type="button" class="preset-chip" data-preset="${idx}">${esc(p[0])}</button>`).join("");
+  const sel = (id, label, key, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-rkey="${key}">${opts.map(o => `<option value="${o[0]}" ${i[key] === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>`;
+  document.getElementById("rsnForm").innerHTML = `
+    <div class="field full"><label for="rGoal">具體日常活動目標</label><input type="text" id="rGoal" data-rkey="goal" value="${esc(i.goal)}" placeholder="例：自己準備早餐、飯後收杯子"></div>
+    ${sel("rPerf","實際表現","perf",[["unknown","尚未確認"],["ind","能力尚可，能安全執行"],["prompt","提醒一次就能做，常忘記開始"],["miss","步驟易漏或安排容易亂"],["assist","需要部分或高度身體協助"],["drop","近期突然不參與或退步"]])}
+    ${sel("rComm","認知理解與溝通","comm",[["unknown","尚未確認"],["clear","理解與表達順暢"],["aphasia","疑似失語或表達困難"],["exec","規劃、啟動或覺察困難"]])}
+    ${sel("rWill","本人行動意願","will",[["unknown","尚未確認"],["yes","明確表達願意參與"],["unclear","意願不明、猶豫或退縮"],["refuse","本人明確拒絕此活動"]])}
+    ${sel("rOpp","生活習慣與練習機會","opp",[["unknown","尚未確認"],["has","生活中有實際嘗試機會"],["lacking","缺乏機會（常被代勞或太趕）"],["alone","獨居且缺乏人力支持"]])}
+    ${sel("rFam","家庭互動與協助方式","fam",[["unknown","尚未確認"],["coop","願意配合且能彈性調整"],["intrusive","頻繁介入、催促、糾正或代勞"],["exhausted","家屬積極但已明顯耗竭"],["conflict","期待落差或照顧者做法衝突"],["none","平日無家人在場或無固定支持"]])}
+    ${sel("rCap","照顧者可投入量","cap",[["unknown","尚未確認"],["ok","有餘裕嘗試小幅調整"],["tight","時間與體力偏緊繃"],["exhausted","已達負荷極限，無餘裕新增"]])}
+    <div class="field full"><label for="rSafe">安全與身體情緒狀況</label><select id="rSafe" data-rkey="safe">${[["unknown","尚未確認"],["safe","已確認安全無急性警訊"],["risk","有跌倒、燙傷、嗆咳或環境安全疑慮"],["acute","有急性身體變化、嚴重疲勞或持續情緒困擾"]].map(o => `<option value="${o[0]}" ${i.safe === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>`;
+
+  document.querySelectorAll("[data-rkey]").forEach(el => {
+    el.addEventListener(el.tagName === "INPUT" ? "input" : "change", () => { state.rsn[el.dataset.rkey] = el.value; renderRsnOut(); });
+  });
+  renderRsnOut();
+}
+
+function renderRsnOut() {
+  const r = evalReasoning(state.rsn);
+  document.getElementById("rsnOutput").innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:1.4rem;">
+      <h2 style="margin:0;">綜合判斷結果</h2>
+      <button type="button" class="btn btn-primary btn-sm no-print" id="sendRsnSumBtn">帶入討論摘要 →</button>
+    </div>
+    <div style="margin-top:0.75rem;">${r.tr.map(t => `<div class="quote-box">${esc(t)}</div>`).join("")}</div>
+    ${r.gaps.length ? `<div class="caution-box"><strong>尚待確認與衝突消解提醒：</strong><ul class="clean-list" style="margin:0.3rem 0 0;">${r.gaps.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>` : ""}
+    <table class="data-table"><thead><tr><th style="width:28%;">臨床決策問題</th><th>綜合建議</th></tr></thead><tbody>
+      <tr><td data-label="臨床決策問題"><strong>1. 現在最優先處理什麼？</strong></td><td data-label="綜合建議"><ul class="clean-list" style="margin:0;">${r.now.map(x => `<li>${esc(x)}</li>`).join("")}</ul></td></tr>
+      <tr><td data-label="臨床決策問題"><strong>2. 哪些事情可以暫時不做？</strong></td><td data-label="綜合建議"><ul class="clean-list" style="margin:0;">${r.skip.map(x => `<li>${esc(x)}</li>`).join("")}</ul></td></tr>
+      <tr><td data-label="臨床決策問題"><strong>3. 誰應該主導？</strong></td><td data-label="綜合建議">${esc(r.lead)}</td></tr>
+      <tr><td data-label="臨床決策問題"><strong>4. 家屬應增加協助還是減少介入？</strong></td><td data-label="綜合建議">${esc(r.famDir)}</td></tr>
+      <tr><td data-label="臨床決策問題"><strong>5. 下一次應該觀察什麼？</strong></td><td data-label="綜合建議">${esc(r.obs.join(" "))}</td></tr>
+      <tr><td data-label="臨床決策問題"><strong>6. 什麼情況下需要改變策略？</strong></td><td data-label="綜合建議">${esc(r.chg.join(" "))}</td></tr>
+    </tbody></table>
+    ${r.mk.length ? `<h3>對應可運用的介入方法</h3>${r.mk.map(k => renderMethod(k, "", "rsn")).join("")}` : ""}`;
+
+  document.getElementById("sendRsnSumBtn").onclick = () => {
+    document.getElementById("sumGoal").value = state.rsn.goal || "";
+    document.getElementById("sumKnown").value = r.tr.join("\n");
+    document.getElementById("sumUnknown").value = r.gaps.join("\n");
+    document.getElementById("sumFirstStep").value = r.now.join("\n");
+    document.getElementById("sumSkip").value = r.skip.join("\n");
+    document.getElementById("sumDivision").value = `主導者：${r.lead}\n家屬調整：${r.famDir}`;
+    document.getElementById("sumIndicators").value = r.obs.join("\n");
+    document.getElementById("sumAdjust").value = r.chg.join("\n");
+    navigate("summary"); toast("已帶入討論摘要");
+  };
+}
+
+// ==================== 案例與文獻 ====================
+function renderCases(tab) {
+  state.caseTab = tab;
+  document.querySelectorAll("[data-case-tab]").forEach(b => b.classList.toggle("active", b.dataset.caseTab === tab));
+  let html = "";
+  DATA.cases.filter(c => tab === "all" || c.cat === tab).forEach(c => {
+    html += `<article class="entry-card">
+      <span class="entry-label ${c.cat === "evidence_connection" ? "caution" : ""}">${esc(c.label)}</span>
+      <h3 style="margin-top:0.15rem;">${esc(c.title)}</h3>
+      <p class="small-note" style="margin-bottom:0.55rem;">${esc(c.cite)}</p>
+      <p style="margin-bottom:0.35rem;"><strong>原文情境：</strong>${esc(c.ctx)}</p>
+      <p style="margin-bottom:0.35rem;"><strong>實際介入：</strong>${esc(c.inv)}</p>
+      <p style="margin-bottom:0.35rem;"><strong>觀察結果：</strong>${esc(c.out)}</p>
+      <p class="muted" style="margin-bottom:0.35rem;"><strong>研究限制：</strong>${esc(c.lim)}</p>
+      <p style="margin-bottom:0.5rem;"><strong>臨床延伸：</strong>${esc(c.take)}</p>
+      <div class="small-note">相關主題：${esc(c.topics.join("、"))}${c.links.map(l => ` ｜ <a href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} ↗</a>`).join("")}</div>
+    </article>`;
+  });
+  if (tab === "all" || tab === "example") {
+    html += renderExample("ex_home", "ref") + renderExample("ex_pace", "ref") + renderBreakfast("ref");
+  }
+  document.getElementById("casesMount").innerHTML = html;
+}
+
+function renderRefs() {
+  renderCases(state.caseTab);
+  document.getElementById("theoriesMount").innerHTML = Object.values(DATA.theories).map(t => `<article class="entry-card">
+    <h3 style="margin-top:0;">${esc(t.name)}</h3><p class="small-note" style="margin-bottom:0.4rem;">${esc(t.cite)}</p>
+    <p style="margin-bottom:0.3rem;"><strong>解釋重點：</strong>${esc(t.exp)}</p>
+    <p style="margin-bottom:0.3rem;"><strong>介入運用：</strong>${esc(t.guide)}</p>
+    <p class="muted" style="margin-bottom:0.3rem;"><strong>適用提醒：</strong>${esc(t.note)}</p>
+    ${t.links.length ? `<div class="small-note">${t.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} ↗</a>`).join(" ｜ ")}</div>` : ""}
+  </article>`).join("");
+  document.getElementById("evidenceMount").innerHTML = Object.values(DATA.evidence).map(e => `<article class="entry-card">
+    <h3 style="margin-top:0;">${esc(e.title)}</h3><p class="small-note" style="margin-bottom:0.4rem;">${esc(e.design)}｜對象：${esc(e.pop)}</p>
+    <p style="margin-bottom:0.3rem;"><strong>主要發現：</strong>${esc(e.find)}</p>
+    <p class="muted" style="margin-bottom:0.3rem;"><strong>限制與解讀：</strong>${esc(e.lim)}</p>
+    <div class="small-note">${e.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} ↗</a>`).join(" ｜ ")}</div>
+  </article>`).join("");
+}
+
+// ==================== 理論彈窗與路由 ====================
+let lastFocus = null;
+function openModal(k) {
+  const t = DATA.theories[k]; if (!t) return;
+  lastFocus = document.activeElement;
+  document.getElementById("modalTitle").textContent = t.name;
+  document.getElementById("modalBody").innerHTML = `<p class="small-note" style="margin-bottom:0.65rem;">${esc(t.cite)}</p>
+    <p><strong>如何解釋臨床問題：</strong>${esc(t.exp)}</p><p><strong>如何引導介入調整：</strong>${esc(t.guide)}</p>
+    <div class="soft-box" style="margin-bottom:0.65rem;"><strong>適用範圍與提醒：</strong>${esc(t.note)}</div>
+    ${t.links.length ? `<p style="margin:0;">${t.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} ↗</a>`).join(" ｜ ")}</p>` : ""}`;
+  document.getElementById("theoryModal").classList.add("open");
+  document.getElementById("closeModalBtn").focus();
+}
+function closeModal() {
+  document.getElementById("theoryModal").classList.remove("open");
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+function navigate(route) {
+  state.scrolls[state.hash] = window.scrollY;
+  const clean = (route || "home").replace(/^#/, "");
+  if (window.location.hash.replace(/^#/, "") === clean) applyRoute(clean, false);
+  else window.location.hash = clean;
+}
+
+function applyRoute(raw, isPop) {
+  const clean = (raw || "home").replace(/^#/, "") || "home";
+  const [main, sub] = clean.split("/");
+  document.getElementById("mobileDrawer").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+  state.hash = clean;
+
+  const setView = (vid, nav) => {
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === vid));
+    document.querySelectorAll("[data-nav]").forEach(b => b.dataset.nav === nav ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  };
+
+  if (main === "scenarios") setView("view-scenarios", "scenarios");
+  else if (main === "scenario" && sub) { renderScenarioDetail(sub); setView("view-scenario-detail", "scenarios"); }
+  else if (main === "reasoning") { renderReasoning(); setView("view-reasoning", "reasoning"); }
+  else if (main === "methods") setView("view-methods", "methods");
+  else if (main === "topics") setView("view-topics", "topics");
+  else if (main === "topic" && sub) { renderTopicDetail(sub); setView("view-topic-detail", "topics"); }
+  else if (main === "references") {
+    setView("view-references", "references");
+    if (sub === "theories" || sub === "cases") {
+      setTimeout(() => { const el = document.getElementById(`sec-${sub}`); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 30);
+      return;
+    }
+  }
+  else if (main === "summary") setView("view-summary", "summary");
+  else setView("view-home", "home");
+
+  if (isPop && state.scrolls[clean] !== undefined) setTimeout(() => window.scrollTo({ top: state.scrolls[clean], behavior: "instant" }), 20);
+  else window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+// ==================== 初始化與事件委派 ====================
+function init() {
+  initStaticViews(); renderRefs();
+  document.getElementById("menuBtn").onclick = () => {
+    const open = document.getElementById("mobileDrawer").classList.toggle("open");
+    document.getElementById("menuBtn").setAttribute("aria-expanded", String(open));
+  };
+  const backOrHome = () => window.history.length > 1 ? window.history.back() : navigate("home");
+  document.getElementById("rsnBackBtn").onclick = backOrHome;
+  document.getElementById("refBackBtn").onclick = backOrHome;
+  document.getElementById("sumBackBtn").onclick = backOrHome;
+
+  document.getElementById("resetRsnBtn").onclick = () => {
+    state.rsn = { goal: "", perf: "unknown", comm: "unknown", will: "unknown", opp: "unknown", fam: "unknown", cap: "unknown", safe: "unknown" };
+    renderReasoning();
+  };
+  document.getElementById("closeModalBtn").onclick = closeModal;
+  document.getElementById("theoryModal").onclick = e => { if (e.target.id === "theoryModal") closeModal(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("theoryModal").classList.contains("open")) closeModal(); });
+  document.getElementById("modalGoRefsBtn").onclick = () => { closeModal(); navigate("references/theories"); };
+
+  document.getElementById("copySumBtn").onclick = () => {
+    const v = id => (document.getElementById(id).value || "（未填寫）").trim();
+    const txt = ["【生活管理與家庭系統｜臨床討論摘要】（不含個案姓名）", "", `■ 本人目標：${v("sumGoal")}`, `■ 目前已知條件：\n${v("sumKnown")}`, `■ 尚待確認：\n${v("sumUnknown")}`, `■ 最優先嘗試方向：\n${v("sumFirstStep")}`, `■ 暫時不做事項：\n${v("sumSkip")}`, `■ 分工方式：\n${v("sumDivision")}`, `■ 回顧時間：${v("sumReviewDate")}`, `■ 下次觀察指標：\n${v("sumIndicators")}`, `■ 更換或停止條件：\n${v("sumAdjust")}`].join("\n");
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("已複製討論摘要文字"); } catch (e) { toast("請改用列印或手動複製"); }
+    document.body.removeChild(ta);
+  };
+  document.getElementById("printSumBtn").onclick = () => window.print();
+  document.getElementById("clearSumBtn").onclick = () => {
+    ["sumGoal","sumKnown","sumUnknown","sumFirstStep","sumSkip","sumDivision","sumReviewDate","sumIndicators","sumAdjust"].forEach(id => document.getElementById(id).value = "");
+    toast("已清除全部欄位");
+  };
+
+  document.body.addEventListener("toggle", e => {
+    const d = e.target;
+    if (d && d.tagName === "DETAILS" && d.dataset.did) {
+      if (d.open) state.openDetails.add(d.dataset.did); else state.openDetails.delete(d.dataset.did);
+    }
+  }, true);
+
+  document.body.addEventListener("click", e => {
+    const rt = e.target.closest("[data-route]"); if (rt) { navigate(rt.dataset.route); return; }
+    const th = e.target.closest("[data-theory]"); if (th) { openModal(th.dataset.theory); return; }
+    const sc = e.target.closest("[data-scroll]"); if (sc) { const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); return; }
+    const ct = e.target.closest("[data-case-tab]"); if (ct) { renderCases(ct.dataset.caseTab); return; }
+    const pr = e.target.closest("[data-preset]"); if (pr) { state.rsn = { ...DATA.presets[Number(pr.dataset.preset)][1] }; renderReasoning(); return; }
+    const as = e.target.closest("[data-add-sum]"); if (as) {
+      const m = DATA.methods[as.dataset.addSum];
+      if (m) {
+        document.getElementById("sumFirstStep").value = `${m.t}\n做法：${m.steps[0]}`;
+        document.getElementById("sumIndicators").value = m.f;
+        document.getElementById("sumAdjust").value = m.adj;
+        navigate("summary"); toast(`已將「${m.t}」加入討論摘要`);
+      }
+    }
+  });
+
+  window.addEventListener("hashchange", () => applyRoute(window.location.hash, true));
+  applyRoute(window.location.hash || "home", false);
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
